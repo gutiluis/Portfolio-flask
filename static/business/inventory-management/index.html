@@ -8,17 +8,21 @@
             content="Browser-based inventory management demo."
         />
         <title>Inventory Management Demo</title>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        />
         <link rel="stylesheet" href="css/styles.css" />
         <link rel="stylesheet" href="../../CSS/styles.css" />
     </head>
 
-    <body>
+    <body class="px-2 py-4 sm:px-4 sm:py-8">
         <main>
             <header>
                 <h1>Inventory Resource Planner</h1>
                 <p>Demo to manage sample products</p>
             </header>
-            <section aria-labelledby="analytics-heading">
+            <section aria-labelledby="analytics-heading" class="p-4">
                 <h2 id="analytics-heading">
                     Inventory Analytics - <span class="current-year"></span>
                 </h2>
@@ -68,7 +72,7 @@
                 </div>
             </section>
 
-            <section aria-labelledby="inventory-heading">
+            <section aria-labelledby="inventory-heading" class="p-4">
                 <header
                     class="flex flex-wrap items-center justify-between gap-4"
                 >
@@ -77,11 +81,19 @@
                     </h2>
 
                     <div class="flex flex-wrap gap-2">
-                        <button type="button" id="export-button">
+                        <button
+                            type="button"
+                            id="export-button"
+                            class="btn-secondary"
+                        >
                             Export CSV
                         </button>
 
-                        <button type="button" id="reset-button">
+                        <button
+                            type="button"
+                            id="reset-button"
+                            class="btn-danger"
+                        >
                             Reset Demo Inventory
                         </button>
                     </div>
@@ -92,32 +104,40 @@
                 <p id="empty-message" hidden>No products found.</p>
 
                 <div class="w-full overflow-x-auto">
-                    <table class="w-full table-auto">
+                    <table class="w-full table-auto text-xs">
                         <thead>
                             <tr>
-                                <th scope="col" class="text-center">ID</th>
-                                <th scope="col" class="text-left">Product</th>
-                                <th scope="col" class="text-left">Supplier</th>
-                                <th scope="col" class="text-right">Quantity</th>
+                                <th scope="col" class="text-center p-2">ID</th>
+                                <th scope="col" class="text-left p-2">
+                                    Product
+                                </th>
+                                <th scope="col" class="text-left p-2">
+                                    Supplier
+                                </th>
+                                <th scope="col" class="text-right p-2">
+                                    Quantity
+                                </th>
                                 <th
                                     scope="col"
-                                    class="text-center whitespace-nowrap"
+                                    class="text-center whitespace-nowrap p-2"
                                 >
                                     Stock Status
                                 </th>
-                                <th scope="col" class="text-right">
+                                <th scope="col" class="text-right p-2">
                                     Unit Cost
                                 </th>
-                                <th scope="col" class="text-right">
+                                <th scope="col" class="text-right p-2">
                                     Selling Price
                                 </th>
                                 <th
                                     scope="col"
-                                    class="text-center whitespace-nowrap"
+                                    class="text-center whitespace-nowrap p-2"
                                 >
                                     Last Updated
                                 </th>
-                                <th scope="col" class="text-center">Actions</th>
+                                <th scope="col" class="text-center p-2">
+                                    Actions
+                                </th>
                             </tr>
                         </thead>
 
@@ -128,18 +148,22 @@
                 </div>
             </section>
 
-            <section aria-labelledby="suppliers-heading">
+            <section aria-labelledby="suppliers-heading" class="p-4">
                 <header class="mb-6">
                     <h2 id="suppliers-heading">
                         Supplier Management - <span class="current-year"></span>
                     </h2>
-                    <button type="button" id="reset-suppliers">
+                    <button
+                        type="button"
+                        id="reset-suppliers"
+                        class="btn-danger"
+                    >
                         Reset Demo Suppliers
                     </button>
                 </header>
                 <div
                     id="supplier-kpis"
-                    class="grid grid-cols-1 sm:grid-cols-2 gap-6"
+                    class="grid grid-cols-1 gap-6 sm:grid-cols-2"
                 >
                     <!-- JS Supplier KPIs -->
                 </div>
@@ -154,16 +178,18 @@
                 <p id="supplier-count" aria-live="polite">0 Suppliers</p>
                 <p id="supplier-empty-message" hidden>No suppliers found.</p>
                 <div>
-                    <table>
+                    <table class="w-full table-auto text-xs">
                         <thead>
                             <tr>
-                                <th scope="col">ID</th>
-                                <th scope="col">Supplier</th>
-                                <th scope="col">Contact</th>
-                                <th scope="col">Email</th>
-                                <th scope="col">Phone</th>
-                                <th scope="col">Status</th>
-                                <th scope="col">Actions</th>
+                                <th scope="col" class="p-2">ID</th>
+                                <th scope="col" class="p-2">Supplier</th>
+                                <th scope="col" class="p-2">Contact</th>
+                                <th scope="col" class="p-2">Email</th>
+                                <th scope="col" class="p-2">Phone</th>
+                                <th scope="col" class="p-2">Status</th>
+                                <th scope="col" class="p-2 text-center">
+                                    Actions
+                                </th>
                             </tr>
                         </thead>
                         <tbody id="supplier-table-body">
@@ -173,9 +199,12 @@
                 </div>
             </section>
 
-            <section aria-labelledby="supplier-from-heading">
+            <section aria-labelledby="supplier-from-heading" class="p-4">
                 <h2 id="supplier-from-heading">Add Supplier</h2>
-                <form id="supplier-form">
+                <form
+                    id="supplier-form"
+                    class="grid grid-cols-1 md:grid-cols-2 gap-4"
+                >
                     <input type="hidden" id="supplier-id" readonly />
                     <div>
                         <label
@@ -188,6 +217,7 @@
                             id="supplier-name"
                             name="supplier_name"
                             required
+                            class="form-control"
                         />
                     </div>
                     <div>
@@ -201,6 +231,7 @@
                             id="contact-person"
                             name="contact_person"
                             required
+                            class="form-control"
                         />
                     </div>
                     <div>
@@ -214,6 +245,7 @@
                             id="supplier-email"
                             name="email"
                             required
+                            class="form-control"
                         />
                     </div>
                     <div>
@@ -227,6 +259,7 @@
                             id="supplier-phone"
                             name="phone"
                             required
+                            class="form-control"
                         />
                     </div>
                     <div>
@@ -240,6 +273,7 @@
                             id="supplier-address"
                             name="address"
                             required
+                            class="form-control"
                         />
                     </div>
 
@@ -253,7 +287,7 @@
                             id="payment-terms"
                             name="payment_terms"
                             required
-                            class="w-full rounded-md border border-green-400 bg-black px-3 py-2 text-green-400 focus:border-green-200 focus:outline-none focus:ring-1 focus:ring-green-400"
+                            class="form-control"
                         >
                             <option value="">Select payment terms</option>
                             <option value="Net 15">Net 15</option>
@@ -274,25 +308,36 @@
                             id="supplier-status"
                             name="status"
                             required
-                            class="w-full rounded-md border border-green-400 bg-black px-3 py-2 text-green-400 focus:border-green-200 focus:outline-none focus:ring-1 focus:ring-green-400"
+                            class="form-control"
                         >
                             <option value="Active">Active</option>
                             <option value="Inactive">Inactive</option>
                         </select>
                     </div>
-                    <button type="submit" id="add-supplier-button">
-                        Add Supplier
-                    </button>
-                    <button type="button" id="cancel-supplier-button">
-                        Cancel
-                    </button>
+                    <!-- md:col-span-2 makes the button container occupy both columns on medium and large screens -->
+                    <div class="md:col-span-2 flex justify-end gap-3 mt-4">
+                        <button
+                            type="submit"
+                            id="add-supplier-button"
+                            class="btn-primary"
+                        >
+                            Add Supplier
+                        </button>
+                        <button
+                            type="button"
+                            id="cancel-supplier-button"
+                            class="btn btn-neutral"
+                        >
+                            Cancel
+                        </button>
+                    </div>
                 </form>
             </section>
 
-            <section aria-labelledby="inventory-form-heading">
+            <section aria-labelledby="inventory-form-heading" class="p-4">
                 <h2 id="inventory-form-heading">Add Product</h2>
 
-                <form id="product-form">
+                <form id="product-form" class="grid grid-cols-1 gap-4">
                     <input type="hidden" id="product-id" readonly />
                     <div>
                         <label
@@ -321,6 +366,7 @@
                             id="product-name"
                             name="product_name"
                             required
+                            class="form-control"
                         />
                     </div>
 
@@ -336,6 +382,7 @@
                             name="quantity"
                             min="0"
                             required
+                            class="form-control"
                         />
                     </div>
                     <div>
@@ -352,6 +399,7 @@
                             min="0"
                             value="5"
                             required
+                            class="form-control"
                         />
                         <p class="mt-1 text-xs text-green-400/70">
                             Alert when stock reaches this quantity or lower
@@ -370,6 +418,7 @@
                             min="0"
                             step="0.01"
                             required
+                            class="form-control"
                         />
                     </div>
 
@@ -386,6 +435,7 @@
                             min="0"
                             step="0.01"
                             required
+                            class="form-control"
                         />
                     </div>
 
@@ -393,12 +443,23 @@
                         <span>Last Updated</span>
                         <time id="updated-at"></time>
                     </div>
+                    <div class="flex justify-end gap-3 mt-4 md:col-span-2">
+                        <button
+                            type="submit"
+                            id="submit-button"
+                            class="btn btn-primary"
+                        >
+                            Add Product
+                        </button>
 
-                    <button type="submit" id="submit-button">
-                        Add Product
-                    </button>
-
-                    <button type="button" id="cancel-button">Cancel</button>
+                        <button
+                            type="button"
+                            id="cancel-button"
+                            class="btn btn-neutral"
+                        >
+                            Cancel
+                        </button>
+                    </div>
                 </form>
             </section>
 

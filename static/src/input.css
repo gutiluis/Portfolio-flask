@@ -13,3 +13,29 @@
     z-index: -1;
     opacity: 0.25;
 }
+
+/* tailwind v4 utilities */
+/* Inventory demo button styles */
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400;
+}
+
+@utility btn-primary {
+    @apply btn bg-green-600 text-white hover:bg-green-500;
+}
+
+@utility btn-secondary {
+    @apply btn border border-green-700 bg-gray-900 text-green-400 hover:bg-green-950;
+}
+@utility btn-neutral {
+    @apply btn border border-yellow-400 bg-yellow-950 text-yellow-400 hover:bg-yellow-900;
+}
+@utility btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-500;
+}
+
+/* inventory demo form input controls */
+@utility form-control {
+    @apply w-full rounded-md border border-green-400 bg-black px-3 py-2 text-green-400
+           focus:border-green-200 focus:outline-none focus:ring-1 focus:ring-green-400;
+}
