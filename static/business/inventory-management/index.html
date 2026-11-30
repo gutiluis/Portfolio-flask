@@ -92,13 +92,20 @@
                     <article
                         class="w-full max-w-md rounded-lg border border-green-400 bg-black p-4"
                     >
-                        <h3 class="mb-4 text-lg font-semibold text-green-400">
-                            Stock Distribution
+                        <h3 class="mb-2 text-lg font-semibold text-green-400">
+                            Stock Status Distribution by Product
                         </h3>
+                        <p class="mb-4 text-sm text-green-400/70">
+                            Number of products by stock status
+                        </p>
 
-                        <div class="relative h-80">
+                        <div class="relative h-72">
                             <canvas id="stock-distribution-chart"></canvas>
                         </div>
+                        <div
+                            id="stock-chart-summary"
+                            class="mt-4 grid grid-cols-3 gap-2 text-center"
+                        ></div>
                     </article>
                 </div>
             </section>

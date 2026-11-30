@@ -180,6 +180,129 @@ function exportInventoryCSV() {
 
     URL.revokeObjectURL(url);
 }
+// plugin
+const doughnutCenterText = {
+    id: "doughnutCenterText",
+
+    afterDraw(chart) {
+        const { ctx, chartArea } = chart;
+
+        if (!chartArea) {
+            return;
+        }
+
+        const totalProducts = chart.data.datasets[0].data.reduce(
+            (total, count) => total + count,
+            0,
+        );
+
+        const centerX = (chartArea.left + chartArea.right) / 2;
+        const centerY = (chartArea.top + chartArea.bottom) / 2;
+
+        ctx.save();
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.font = "bold 28px sans-serif";
+        ctx.fillStyle = "#4ade80";
+        ctx.fillText(totalProducts, centerX, centerY - 10);
+
+        // text for the middle of the chart
+        ctx.font = "12px sans-serif";
+        ctx.fillStyle = "#a3a3a3";
+        ctx.fillText("Total Products", centerX, centerY + 15);
+
+        ctx.restore();
+    },
+};
+// calculate stock-status counts and updates the summary
+function displayStockDistributionChart(products) {
+    let inStock = 0;
+    let lowStock = 0;
+    let outOfStock = 0;
+
+    products.forEach((product) => {
+        const status = getStockStatus(product);
+
+        if (status === "in-stock") {
+            inStock++;
+        } else if (status === "low-stock") {
+            lowStock++;
+        } else if (status === "out-of-stock") {
+            outOfStock++;
+        }
+    });
+
+    const total = products.length;
+
+    const percentage = (count) =>
+        total > 0 ? ((count / total) * 100).toFixed(1) : "0.0";
+
+    const summary = document.getElementById("stock-chart-summary");
+
+    summary.innerHTML = `
+        <div>
+            <p class="text-sm text-green-400">In Stock</p>
+            <p class="text-xl font-semibold text-green-400">${inStock}</p>
+            <p class="text-sm text-green-400/70">${percentage(inStock)}%</p>
+        </div>
+
+        <div>
+            <p class="text-sm text-yellow-400">Low Stock</p>
+            <p class="text-xl font-semibold text-yellow-400">${lowStock}</p>
+            <p class="text-sm text-yellow-400/70">${percentage(lowStock)}%</p>
+        </div>
+
+        <div>
+            <p class="text-sm text-red-400">Out of Stock</p>
+            <p class="text-xl font-semibold text-red-400">${outOfStock}</p>
+            <p class="text-sm text-red-400/70">${percentage(outOfStock)}%</p>
+        </div>
+    `;
+
+    createStockDistributionChart(inStock, lowStock, outOfStock);
+}
+
+function createStockDistributionChart(inStock, lowStock, outOfStock) {
+    const ctx = document
+        .getElementById("stock-distribution-chart")
+        .getContext("2d");
+
+    new Chart(ctx, {
+        type: "doughnut",
+        data: {
+            labels: ["In Stock", "Low Stock", "Out of Stock"],
+            datasets: [
+                {
+                    data: [inStock, lowStock, outOfStock],
+                    backgroundColor: ["#22c55e", "#eab308", "#ef4444"],
+                    borderColor: "#000000",
+                    borderWidth: 2,
+                },
+            ],
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "65%",
+            plugins: {
+                legend: {
+                    display: true,
+                    position: "right",
+                    labels: {
+                        usePointStyle: true,
+                        pointStyle: "circle",
+                        padding: 15,
+                        color: "#4ade80",
+                    },
+                },
+            },
+        },
+        plugins: [doughnutCenterText],
+    });
+}
+
 // supplier product relationship
 function displaySupplierOptions() {
     const suppliers = getSuppliers();
@@ -532,80 +655,7 @@ Chart.register(backgroundBar);
 
 let unitCostChart;
 let inventoryValueChart;
-let stockDistributionChart;
-
-function displayStockDistributionChart(products) {
-    const ctx = document
-        .getElementById("stock-distribution-chart")
-        .getContext("2d");
-
-    const stockCounts = {
-        inStock: 0,
-        lowStock: 0,
-        outOfStock: 0,
-    };
-
-    products.forEach((product) => {
-        const status = getStockStatus(product);
-
-        if (status === "in-stock") {
-            stockCounts.inStock++;
-        } else if (status === "low-stock") {
-            stockCounts.lowStock++;
-        } else if (status === "out-of-stock") {
-            stockCounts.outOfStock++;
-        }
-    });
-
-    if (stockDistributionChart) {
-        stockDistributionChart.destroy();
-    }
-
-    stockDistributionChart = new Chart(ctx, {
-        type: "pie",
-
-        data: {
-            labels: ["In Stock", "Low Stock", "Out of Stock"],
-
-            datasets: [
-                {
-                    data: [
-                        stockCounts.inStock,
-                        stockCounts.lowStock,
-                        stockCounts.outOfStock,
-                    ],
-
-                    backgroundColor: ["#4ade80", "#facc15", "#ef4444"],
-
-                    borderColor: "#000000",
-                    borderWidth: 2,
-                    hoverOffset: 8,
-                },
-            ],
-        },
-
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-
-            plugins: {
-                legend: {
-                    position: "bottom",
-
-                    labels: {
-                        color: "#4ade80",
-                        padding: 20,
-                    },
-                },
-
-                tooltip: {
-                    enabled: true,
-                },
-            },
-        },
-    });
-}
-
+// create 2 bar charts
 function displayInventoryCharts(products) {
     const labels = products.map((product) => product.product_name);
     const unitCosts = products.map((product) => product.unit_cost);
