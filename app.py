@@ -186,7 +186,7 @@ def reset_password(token):
 
 @app.route("/")
 def index():
-    """Render home page."""
+    """Render home page"""
     projects = Project.query.all()
     return render_template("index.html", projects=projects)
 
