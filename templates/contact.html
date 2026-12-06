@@ -130,7 +130,14 @@
                 Message
             </label>
             <textarea id="message" name="message" rows="6" maxlength="5000" required
+                aria-describedby="{% if errors.get('message') %}message-error{% endif %}" {% if errors.get('message')
+                %}aria-invalid="true" {% endif %}
                 class="w-full rounded-lg border border-green-900 bg-black p-3 text-green-400 focus:border-green-400 focus:outline-none focus:ring-1 focus:ring-green-400"></textarea>
+            {% if errors.get('message') %}
+            <p id="message-error" class="mt-2 text-sm text-red-400" role="alert">
+                {{ errors['message'] }}
+            </p>
+            {% endif %}
         </div>
 
         <button type="submit"
