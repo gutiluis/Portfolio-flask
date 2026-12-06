@@ -362,70 +362,114 @@ def technologies():
 @app.route("/contact", methods=["GET", "POST"])
 @limiter.limit("5 per minute", methods=["POST"])
 def contact():
-    """Send email"""
+    projects = Project.query.all()
+
     if request.method == "POST":
-        name = request.form.get("name", "").strip()
-        sender_email = request.form.get("email", "").strip()
-        subject = request.form.get("subject", "").strip()
-        country = request.form.get("country", "").strip()
-        phone = request.form.get("phone", "").strip()
-        message = request.form.get("message", "").strip()
+        form_data = {
+            "name": request.form.get("name", "").strip(),
+            "email": request.form.get("email", "").strip(),
+            "subject": request.form.get("subject", "").strip(),
+            "country": request.form.get("country", "").strip(),
+            "phone": request.form.get("phone", "").strip(),
+            "message": request.form.get("message", "").strip(),
+        }
 
-        if not all([name, sender_email, subject, country, message]):
-            flash("All fields are required.", "error")
-            return redirect(url_for("contact"))
+        errors = {}
+        general_errors = []
 
-        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", sender_email):
-            flash("Please enter a valid email address.", "error")
-            return redirect(url_for("contact"))
+        required_fields = ["name", "email", "subject", "country", "message"]
 
-        if (
-            len(name) > 100
-            or len(sender_email) > 254
-            or len(subject) > 150
-            or len(country) > 50
-            or len(phone) > 30
-            or len(message) > 5000
+        # Required field validation
+        for field in required_fields:
+            if not form_data[field]:
+                errors[field] = "This field is required."
+
+        # Email validation
+        if form_data["email"] and not re.fullmatch(
+            r"[^@\s]+@[^@\s]+\.[^@\s]+", form_data["email"]
         ):
-            flash("One or more fields exceed the allowed length.", "error")
-            return redirect(url_for("contact"))
+            errors["email"] = "Please enter a valid email address."
 
-        if "\r" in subject or "\n" in subject:
-            flash("Invalid subject.", "error")
-            return redirect(url_for("contact"))
+        # Maximum field lengths
+        max_lengths = {
+            "name": 100,
+            "email": 254,
+            "subject": 150,
+            "country": 50,
+            "phone": 30,
+            "message": 5000,
+        }
+
+        for field, maximum in max_lengths.items():
+            if len(form_data[field]) > maximum:
+                errors[field] = f"This field must not exceed {maximum} characters."
+
+        # Subject header injection prevention
+        if "\r" in form_data["subject"] or "\n" in form_data["subject"]:
+            errors["subject"] = "Invalid subject."
+
+        # Telephone validation
+        phone = form_data["phone"]
 
         if phone and not re.fullmatch(r"(?=.*\d)[+\d().\-\s]{1,30}", phone):
-            flash("Please enter a valid telephone number.", "error")
-            return redirect(url_for("contact"))
+            errors["phone"] = "Please enter a valid telephone number."
 
+        # Return form with validation errors
+        if errors:
+            return render_template(
+                "contact.html",
+                projects=projects,
+                form_data=form_data,
+                errors=errors,
+                general_errors=general_errors,
+            ), 400
+
+        # Check contact email configuration
         contact_email = app.config.get("CONTACT_EMAIL")
-        if not contact_email:
-            flash("Contact email is not configured.", "error")
-            return redirect(url_for("contact"))
 
+        if not contact_email:
+            general_errors.append("Contact email is not configured.")
+
+            return render_template(
+                "contact.html",
+                projects=projects,
+                form_data=form_data,
+                errors=errors,
+                general_errors=general_errors,
+            ), 500
+
+        # Construct email
         email_message = Message(
-            subject=f"Portfolio contact: {subject}",
+            subject=f"Portfolio contact: {form_data['subject']}",
             recipients=[contact_email],
-            reply_to=sender_email,
+            reply_to=form_data["email"],
             body=(
-                f"Name: {name}\n"
-                f"Email: {sender_email}\n"
-                f"Country: {country}\n"
+                f"Name: {form_data['name']}\n"
+                f"Email: {form_data['email']}\n"
+                f"Country: {form_data['country']}\n"
                 f"Telephone: {phone or 'Not provided'}\n\n"
-                f"Message:\n{message}",
+                f"Message:\n{form_data['message']}"
             ),
         )
 
+        # Send email
         try:
             mail.send(email_message)
             flash("Your message has been sent successfully!", "success")
+
         except Exception:
             app.logger.exception("Failed to send contact email.")
             flash("Unable to send your message. Please try again later.", "error")
 
         return redirect(url_for("contact"))
-    projects = Project.query.all()
-    return render_template("contact.html", projects=projects)
+
+    return render_template(
+        "contact.html",
+        projects=projects,
+        form_data={},
+        errors={},
+        general_errors=[],
+    )
 
 
 @app.route("/privacy_policy")

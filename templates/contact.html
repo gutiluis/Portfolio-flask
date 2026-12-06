@@ -26,6 +26,25 @@
     <form method="POST" action="{{ url_for('contact') }}" class="space-y-6">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
+        {% if errors or general_errors %}
+        <div role="alert" aria-labelledby="error-heading" class="mb-6 rounded-lg border border-red-500 p-4">
+            <h2 id="error-heading" class="font-bold text-red-400">
+                There were errors with your submission
+            </h2>
+            <ul class="mt-2 list-disc pl-5 text-red-400">
+                {% for field, error in errors.items() %}
+                <li>
+                    <a href="#{{ field }}" class="underline">
+                        {{ field|capitalize }}: {{ error }}
+                    </a>
+                </li>
+                {% endfor %}
+                {% for error in general_errors %}
+                <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
         <div>
             <label for="name" class="mb-2 block text-green-400">
                 Name
@@ -38,8 +57,19 @@
             <label for="email" class="mb-2 block text-green-400">
                 Email
             </label>
-            <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required
+            <p id="email-help" class="mb-2 text-sm text-gray-400">
+                Enter a valid email address, for example name@example.com
+            </p>
+            <input id="email" name="email" type="email" maxlength="254" autocomplete="email"
+                value="{{ form_data.get('email', '') }}"
+                aria-describedby="email-help{% if errors.get('email') %} email-error{% endif %}" {% if
+                errors.get('email') %}aria-invalid="true" {% endif %} required
                 class="w-full rounded-lg border border-green-900 bg-black p-3 text-green-400 focus:border-green-400 focus:outline-none focus:ring-1 focus:ring-green-400">
+            {% if errors.get('email') %}
+            <p id="email-error" class="mt-2 text-sm text-red-400">
+                {{ errors.email }}
+            </p>
+            {% endif %}
         </div>
 
         <div>
