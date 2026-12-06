@@ -1,239 +1,375 @@
 <!doctype html>
 <html lang="en-us">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="A portfolio of my work" />
 
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="A portfolio of my work" />
+        <title>technobool by LG.</title>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        />
 
-    <title>technobool by LG.</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='CSS/styles.css') }}"
+        />
+        <script
+            src="{{ url_for('static', filename='js/navbar.js') }}"
+            defer
+        ></script>
+        <script
+            src="{{ url_for('static', filename='js/matrix.js') }}"
+            defer
+        ></script>
+    </head>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/styles.css') }}" />
-    <script src="{{ url_for('static', filename='js/navbar.js') }}" defer></script>
-    <script src="{{ url_for('static', filename='js/matrix.js') }}" defer></script>
-</head>
-
-<body class="min-h-screen bg-black text-green-400">
-    <canvas id="matrix"></canvas>
-    <div id="page" class="flex min-h-screen flex-col">
-
-
-        <header class="sticky top-0 z-50 border-b border-green-900 bg-black">
-            <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-
-                <a href="{{ url_for('index') }}" class="text-2xl font-bold text-green-400">
-                    technobool by LG.
+    <body class="min-h-screen bg-black text-green-400">
+        <canvas id="matrix"></canvas>
+        <div id="page" class="flex min-h-screen flex-col">
+            <header
+                class="sticky top-0 z-50 border-b border-green-900 bg-black"
+            >
+                <a href="#main-content" class="skip-link">
+                    Skip to main content
                 </a>
-
-                <div class="hidden items-center gap-8 md:flex">
-
-                    <a href="{{ url_for('index') }}" class="transition-colors hover:text-green-200">
-                        Home
+                <nav
+                    aria-label="Main navigation"
+                    class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5"
+                >
+                    <a
+                        href="{{ url_for('index') }}"
+                        aria-label="technobool by LG - Home"
+                        class="text-2xl font-bold text-green-400"
+                    >
+                        technobool by LG.
                     </a>
 
-                    <a href="{{ url_for('about') }}" class="transition-colors hover:text-green-200">
-                        About
-                    </a>
+                    <div class="hidden items-center gap-8 md:flex">
+                        <a
+                            href="{{ url_for('index') }}"
+                            class="transition-colors hover:text-green-200"
+                        >
+                            Home
+                        </a>
 
-                    {% if request.endpoint != 'technologies' %}
-                    <a href="{{ url_for('technologies') }}" class="transition-colors hover:text-green-200">
-                        Technologies
-                    </a>
-                    {% endif %}
+                        <a
+                            href="{{ url_for('about') }}"
+                            class="transition-colors hover:text-green-200"
+                        >
+                            About
+                        </a>
 
-                    <div class="group relative">
-                        <button type="button" class="flex items-center gap-2 transition-colors hover:text-green-200"
-                            aria-haspopup="true">
-                            Products
-                            <span aria-hidden="true">⌄</span>
-                        </button>
+                        {% if request.endpoint != 'technologies' %}
+                        <a
+                            href="{{ url_for('technologies') }}"
+                            class="transition-colors hover:text-green-200"
+                        >
+                            Technologies
+                        </a>
+                        {% endif %}
 
-                        <ul
-                            class="invisible absolute left-0 top-full z-50 mt-2 min-w-48 rounded border border-green-900 bg-gray-950 py-2 opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-
-                            {% for project in projects %}
-                            <li>
-                                <a href="{{ url_for('project_detail', project_id=project.id) }}"
-                                    class="block px-4 py-2 hover:bg-green-950 hover:text-green-200">
-                                    {{ project.title }}
-                                </a>
-                            </li>
-                            {% endfor %}
-
-                        </ul>
-                    </div>
-
-                    <a href="{{ url_for('contact') }}" class="transition-colors hover:text-green-200">
-                        Contact
-                    </a>
-
-                    {% if current_user.is_authenticated and current_user.is_owner %}
-                    <a href="{{ url_for('add_project') }}" class="transition-colors hover:text-green-200">
-                        Add Project
-                    </a>
-                    {% endif %}
-
-                </div>
-
-                <!-- Authentication + mobile button -->
-                <div class="flex items-center gap-4">
-
-                    <div class="hidden md:block">
-                        {% if current_user.is_authenticated and current_user.is_owner %}
-                        <form action="{{ url_for('logout') }}" method="POST">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <button type="submit" class="text-green-400 transition-colors hover:text-red-400">
-                                Logout
+                        <div class="relative">
+                            <button
+                                id="products-button"
+                                type="button"
+                                class="flex items-center gap-2 transition-colors hover:text-green-200"
+                                aria-expanded="false"
+                                aria-controls="products-name"
+                            >
+                                Products
+                                <span aria-hidden="true">&#9662;</span>
                             </button>
-                        </form>
-                        {% else %}
-                        <a href="{{ url_for('login') }}"
-                            class="rounded-lg border border-green-500 px-4 py-2 text-green-400 transition hover:bg-green-500 hover:text-black">
-                            Login
+
+                            <ul
+                                id="products-menu"
+                                hidden
+                                class="absolute left-0 top-full z-50 mt-2 min-w-48 rounded border border-green-900 bg-gray-950 py-2 shadow-lg"
+                            >
+                                {% for project in projects %}
+                                <li>
+                                    <a
+                                        href="{{ url_for('project_detail', project_id=project.id) }}"
+                                        class="block px-4 py-2 hover:bg-green-950 hover:text-green-200"
+                                    >
+                                        {{ project.title }}
+                                    </a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                        <a
+                            href="{{ url_for('contact') }}"
+                            class="transition-colors hover:text-green-200"
+                        >
+                            Contact
+                        </a>
+
+                        {% if current_user.is_authenticated and
+                        current_user.is_owner %}
+                        <a
+                            href="{{ url_for('add_project') }}"
+                            class="transition-colors hover:text-green-200"
+                        >
+                            Add Project
                         </a>
                         {% endif %}
                     </div>
 
-                    <!-- Mobile menu button -->
-                    <button id="menu-button" type="button" class="text-2xl text-green-400 md:hidden"
-                        aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
-                        ☰
-                    </button>
+                    <!-- Authentication + mobile button -->
+                    <div class="flex items-center gap-4">
+                        <div class="hidden md:block">
+                            {% if current_user.is_authenticated and
+                            current_user.is_owner %}
+                            <form
+                                action="{{ url_for('logout') }}"
+                                method="POST"
+                            >
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                />
+                                <button
+                                    type="submit"
+                                    class="text-green-400 transition-colors hover:text-red-400"
+                                >
+                                    Logout
+                                </button>
+                            </form>
+                            {% else %}
+                            <a
+                                href="{{ url_for('login') }}"
+                                class="rounded-lg border border-green-500 px-4 py-2 text-green-400 transition hover:bg-green-500 hover:text-black"
+                            >
+                                Login
+                            </a>
+                            {% endif %}
+                        </div>
 
+                        <!-- Mobile menu button -->
+                        <button
+                            id="menu-button"
+                            type="button"
+                            class="text-2xl text-green-400 md:hidden"
+                            aria-label="Open navigation menu"
+                            aria-expanded="false"
+                            aria-controls="mobile-menu"
+                        >
+                            &#9776;
+                        </button>
+                    </div>
+                </nav>
+
+                <!-- Mobile navigation -->
+                <div
+                    id="mobile-menu"
+                    class="hidden flex-col gap-4 px-6 pb-5 md:hidden"
+                >
+                    <a href="{{ url_for('index') }}">Home</a>
+                    <a href="{{ url_for('about') }}">About</a>
+                    {% if request.endpoint != 'technologies' %}
+                    <a href="{{ url_for('technologies') }}">Technologies</a>
+                    {% endif %}
+
+                    <a href="{{ url_for('contact') }}">Contact</a>
+
+                    {% if current_user.is_authenticated and
+                    current_user.is_owner %}
+                    <a href="{{ url_for('add_project') }}">Add Project</a>
+
+                    <form action="{{ url_for('logout') }}" method="POST">
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        />
+                        <button
+                            type="submit"
+                            class="text-green-400 hover:text-red-400"
+                        >
+                            Logout
+                        </button>
+                    </form>
+                    {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    {% endif %}
                 </div>
-            </nav>
+            </header>
 
-            <!-- Mobile navigation -->
-            <div id="mobile-menu" class="hidden flex-col gap-4 px-6 pb-5 md:hidden">
+            <main
+                id="main-content"
+                class="mx-auto w-full max-w-6xl px-6 py-12 text-center"
+                tabindex="-1"
+            >
+                {% block content %}{% endblock %}
+            </main>
 
-                <a href="{{ url_for('index') }}">Home</a>
-                <a href="{{ url_for('about') }}">About</a>
-                {% if request.endpoint != 'technologies' %}
-                <a href="{{ url_for('technologies') }}">Technologies</a>
-                {% endif %}
+            <footer id="footer" class="border-t border-green-900 px-6 py-10">
+                <div
+                    class="mx-auto grid max-w-6xl grid-cols-1 gap-10 text-center sm:grid-cols-3 sm:text-left"
+                >
+                    <section id="quicklinks" class="sm:col-start-1">
+                        <h2 class="mb-4 font-semibold text-green-400">
+                            Quick Links
+                        </h2>
+                        <nav aria-label="Quick Links">
+                            <ul class="space-y-3 text-sm">
+                                <li>
+                                    <a
+                                        href="{{ url_for('index') }}"
+                                        class="text-green-400 transition-colors hover:text-green-200"
+                                    >
+                                        Home
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="{{ url_for('about') }}"
+                                        class="text-green-400 transition-colors hover:text-green-200"
+                                    >
+                                        About
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="{{ url_for('contact') }}"
+                                        class="text-green-400 transition-colors hover:text-green-200"
+                                    >
+                                        Contact
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </section>
 
-                <a href="{{ url_for('contact') }}">Contact</a>
+                    <section
+                        id="social-media"
+                        class="sm:col-start-2 sm:text-center"
+                    >
+                        <h2 class="mb-4 font-semibold text-green-400">
+                            Social
+                        </h2>
+                        <nav aria-label="Social Media">
+                            <ul class="flex justify-center gap-6">
+                                <li>
+                                    <a
+                                        href="https://github.com/gutiluis"
+                                        aria-label="GitHub"
+                                        class="text-green-400 transition-colors hover:text-green-200"
+                                    >
+                                        <i
+                                            class="fa-brands fa-github text-2xl"
+                                            aria-hidden="true"
+                                        ></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="https://discord.gg/ExgJQhbqhH"
+                                        aria-label="Discord"
+                                        class="text-green-400 transition-colors hover:text-green-200"
+                                    >
+                                        <i
+                                            class="fa-brands fa-discord text-2xl"
+                                            aria-hidden="true"
+                                        ></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="https://technobool.slack.com"
+                                        aria-label="Slack"
+                                        class="text-green-400 transition-colors hover:text-green-200"
+                                    >
+                                        <i
+                                            class="fa-brands fa-slack text-2xl"
+                                            aria-hidden="true"
+                                        ></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </section>
 
-                {% if current_user.is_authenticated and current_user.is_owner %}
-                <a href="{{ url_for('add_project') }}">Add Project</a>
+                    <section id="legal" class="sm:col-start-3 sm:text-right">
+                        <h2 class="mb-4 font-semibold text-green-400">Legal</h2>
+                        <nav aria-label="Legal">
+                            <ul class="space-y-3 text-sm">
+                                <li>
+                                    <a
+                                        href="{{ url_for('privacy_policy') }}"
+                                        class="text-green-400 transition-colors hover:text-green-200"
+                                    >
+                                        Privacy Policy
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="{{ url_for('terms_of_use') }}"
+                                        class="text-green-400 transition-colors hover:text-green-200"
+                                    >
+                                        Terms of Use
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </section>
+                </div>
 
-                <form action="{{ url_for('logout') }}" method="POST">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <button type="submit" class="text-green-400 hover:text-red-400">
-                        Logout
-                    </button>
-                </form>
-                {% else %}
-                <a href="{{ url_for('login') }}">Login</a>
-                {% endif %}
+                <div
+                    class="mx-auto mt-10 max-w-6xl border-t border-green-900 pt-6 text-center text-sm sm:text-left"
+                >
+                    <p>
+                        Copyright &copy; <span id="year"></span> technobool by
+                        LG.
+                    </p>
+                </div>
 
-            </div>
-        </header>
+                <script>
+                    document.getElementById("year").textContent =
+                        new Date().getFullYear();
+                </script>
+            </footer>
+        </div>
+        <script>
+            const productsButton = document.getElementById("products-button");
+            const productsMenu = document.getElementById("products-menu");
 
+            if (productsButton && productsMenu) {
+                productsButton.addEventListener("click", () => {
+                    const isExpanded =
+                        productsButton.getAttribute("aria-expanded") === "true";
 
-        <main class="mx-auto w-full max-w-6xl px-6 py-12 text-center">
-            {% block content %}{% endblock %}
-        </main>
+                    productsButton.setAttribute(
+                        "aria-expanded",
+                        String(!isExpanded),
+                    );
+                    productsMenu.hidden = isExpanded;
+                });
 
+                // Close with Escape
+                productsButton.addEventListener("keydown", (event) => {
+                    if (event.key === "Escape") {
+                        productsButton.setAttribute("aria-expanded", "false");
+                        productsMenu.hidden = true;
+                        productsButton.focus();
+                    }
+                });
 
-        <footer id="footer" class="border-t border-green-900 px-6 py-10">
-
-            <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 text-center sm:grid-cols-3 sm:text-left">
-
-                <section id="quicklinks" class="sm:col-start-1">
-                    <h2 class="mb-4 font-semibold text-green-400">
-                        Quick Links
-                    </h2>
-                    <nav aria-label="Quick Links">
-                        <ul class="space-y-3 text-sm">
-                            <li>
-                                <a href="{{ url_for('index') }}"
-                                    class="text-green-400 transition-colors hover:text-green-200">
-                                    Home
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{{ url_for('about') }}"
-                                    class="text-green-400 transition-colors hover:text-green-200">
-                                    About
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{{ url_for('contact') }}"
-                                    class="text-green-400 transition-colors hover:text-green-200">
-                                    Contact
-                                </a>
-                            </li>
-                        </ul>
-                    </nav>
-                </section>
-
-                <section id="social-media" class="sm:col-start-2 sm:text-center">
-                    <h2 class="mb-4 font-semibold text-green-400">
-                        Social
-                    </h2>
-                    <nav aria-label="Social Media">
-                        <ul class="flex justify-center gap-6">
-                            <li>
-                                <a href="https://github.com/gutiluis" aria-label="GitHub"
-                                    class="text-green-400 transition-colors hover:text-green-200">
-                                    <i class="fa-brands fa-github text-2xl"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://discord.gg/ExgJQhbqhH" aria-label="Discord"
-                                    class="text-green-400 transition-colors hover:text-green-200">
-                                    <i class="fa-brands fa-discord text-2xl"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://technobool.slack.com" aria-label="Slack"
-                                    class="text-green-400 transition-colors hover:text-green-200">
-                                    <i class="fa-brands fa-slack text-2xl"></i>
-                                </a>
-                            </li>
-                        </ul>
-                    </nav>
-                </section>
-
-                <section id="legal" class="sm:col-start-3 sm:text-right">
-                    <h2 class="mb-4 font-semibold text-green-400">
-                        Legal
-                    </h2>
-                    <nav aria-label="Legal">
-                        <ul class="space-y-3 text-sm">
-                            <li>
-                                <a href="{{ url_for('privacy_policy') }}"
-                                    class="text-green-400 transition-colors hover:text-green-200">
-                                    Privacy Policy
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{{ url_for('terms_of_use') }}"
-                                    class="text-green-400 transition-colors hover:text-green-200">
-                                    Terms of Use
-                                </a>
-                            </li>
-                        </ul>
-                    </nav>
-                </section>
-
-            </div>
-
-            <div class="mx-auto mt-10 max-w-6xl border-t border-green-900 pt-6 text-center text-sm sm:text-left">
-                <p>
-                    Copyright &copy; <span id="year"></span> technobool by LG.
-                </p>
-            </div>
-
-            <script>
-                document.getElementById("year").textContent =
-                    new Date().getFullYear();
-            </script>
-
-        </footer>
-    </div>
-</body>
-
+                // Close when clicking outside
+                document.addEventListener("click", (event) => {
+                    if (
+                        !event.target.closest("#products-button") &&
+                        !event.target.closest("#products-menu")
+                    ) {
+                        productsButton.setAttribute("aria-expanded", "false");
+                        productsMenu.hidden = true;
+                    }
+                });
+            }
+        </script>
+    </body>
 </html>
