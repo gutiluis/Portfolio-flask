@@ -578,6 +578,9 @@
   .w-2 {
     width: calc(var(--spacing) * 2);
   }
+  .w-fit {
+    width: fit-content;
+  }
   .w-full {
     width: 100%;
   }
@@ -1042,6 +1045,9 @@
   .outline-none {
     --tw-outline-style: none;
     outline-style: none;
+  }
+  :is(:where(.group):focus-within .group-focus-within\:visible) {
+    visibility: visible;
   }
   :is(:where(.group):focus-within .group-focus-within\:opacity-100) {
     opacity: 100%;

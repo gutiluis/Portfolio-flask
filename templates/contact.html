@@ -96,12 +96,33 @@
                 class="w-full rounded-lg border border-green-900 bg-black p-3 text-green-400 focus:border-green-400 focus:outline-none focus:ring-1 focus:ring-green-400">
         </div>
 
-        <div>
-            <label for="phone" class="mb-2 block text-green-400">
+        <div class="group relative">
+            <label for="phone" class="mb-2 block w-fit text-green-400">
                 Telephone
             </label>
+
+            <!-- Visual tooltip -->
+            <p class="invisible absolute bottom-full left-0 z-10 mb-2 rounded-lg border border-green-900 bg-gray-950 p-3 text-sm text-gray-300 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+                aria-hidden="true">
+                Include your country code if applicable. For example, +1 506 555 0123.
+            </p>
+
+            <!-- Screen-reader instruction -->
+            <span id="phone-help" class="sr-only">
+                Include your country code if applicable. For example, +1 506 555 0123.
+            </span>
+
             <input id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel"
+                value="{{ form_data.get('phone', '') }}"
+                aria-describedby="phone-help{% if errors.get('phone') %} phone-error{% endif %}" {% if
+                errors.get('phone') %}aria-invalid="true" {% endif %}
                 class="w-full rounded-lg border border-green-900 bg-black p-3 text-green-400 focus:border-green-400 focus:outline-none focus:ring-1 focus:ring-green-400">
+
+            {% if errors.get('phone') %}
+            <p id="phone-error" class="mt-2 text-sm text-red-400">
+                {{ errors.phone }}
+            </p>
+            {% endif %}
         </div>
 
         <div>
