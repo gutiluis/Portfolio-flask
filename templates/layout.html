@@ -76,7 +76,7 @@
                                 type="button"
                                 class="flex items-center gap-2 transition-colors hover:text-green-200"
                                 aria-expanded="false"
-                                aria-controls="products-name"
+                                aria-controls="products-menu"
                             >
                                 Products
                                 <span aria-hidden="true">&#9662;</span>
@@ -342,6 +342,136 @@
                 </script>
             </footer>
         </div>
+        <!-- Accessibility toolbar -->
+        <div id="accessibility-toolbar" class="fixed bottom-6 right-6 z-[100]">
+            <button
+                id="accessibility-button"
+                type="button"
+                aria-label="Open accessibility settings"
+                aria-expanded="false"
+                aria-controls="accessibility-panel"
+                class="flex h-14 w-14 items-center justify-center rounded-full border border-green-500 bg-gray-950 text-green-400 shadow-lg transition hover:bg-green-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400"
+            >
+                <svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M7 9h10" />
+                    <path d="M12 9v11" />
+                    <path d="m9 20 3-5 3 5" />
+                    <path d="M8 5h8" />
+                </svg>
+            </button>
+
+            <section
+                id="accessibility-panel"
+                aria-labelledby="accessibility-heading"
+                aria-hidden="true"
+                hidden
+                class="absolute bottom-16 right-0 w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-green-900 bg-gray-950 p-5 text-green-400 shadow-2xl"
+            >
+                <div class="mb-4 flex items-center justify-between">
+                    <h2 id="accessibility-heading" class="text-lg font-bold">
+                        Accessibility settings
+                    </h2>
+
+                    <button
+                        id="accessibility-close"
+                        type="button"
+                        aria-label="Close accessibility settings"
+                        class="text-xl hover:text-green-200"
+                    >
+                        &times;
+                    </button>
+                </div>
+
+                <fieldset class="mb-5">
+                    <legend class="mb-3 font-semibold">Text size</legend>
+
+                    <div class="flex gap-2">
+                        <button
+                            type="button"
+                            data-font-size="90"
+                            class="flex-1 rounded border border-green-800 p-2 hover:bg-green-950"
+                            aria-label="Decrease text size"
+                        >
+                            A‚àí
+                        </button>
+
+                        <button
+                            type="button"
+                            data-font-size="100"
+                            class="flex-1 rounded border border-green-800 p-2 hover:bg-green-950"
+                            aria-label="Default text size"
+                        >
+                            A
+                        </button>
+
+                        <button
+                            type="button"
+                            data-font-size="110"
+                            class="flex-1 rounded border border-green-800 p-2 hover:bg-green-950"
+                            aria-label="Increase text size"
+                        >
+                            A+
+                        </button>
+
+                        <button
+                            type="button"
+                            data-font-size="120"
+                            class="flex-1 rounded border border-green-800 p-2 hover:bg-green-950"
+                            aria-label="Extra large text"
+                        >
+                            A++
+                        </button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="space-y-3">
+                    <legend class="mb-3 font-semibold">
+                        Visual adjustments
+                    </legend>
+
+                    <label class="flex items-center justify-between gap-3">
+                        <span>High contrast</span>
+                        <input type="checkbox" data-accessibility="contrast" />
+                    </label>
+
+                    <label class="flex items-center justify-between gap-3">
+                        <span>Grayscale</span>
+                        <input type="checkbox" data-accessibility="grayscale" />
+                    </label>
+
+                    <label class="flex items-center justify-between gap-3">
+                        <span>Invert colors</span>
+                        <input type="checkbox" data-accessibility="invert" />
+                    </label>
+
+                    <label class="flex items-center justify-between gap-3">
+                        <span>Underline links</span>
+                        <input type="checkbox" data-accessibility="links" />
+                    </label>
+                </fieldset>
+
+                <button
+                    id="accessibility-reset"
+                    type="button"
+                    class="mt-5 w-full rounded border border-green-700 px-4 py-2 transition hover:bg-green-950"
+                >
+                    Reset settings
+                </button>
+            </section>
+        </div>
+
         <script>
             const productsButton = document.getElementById("products-button");
             const productsMenu = document.getElementById("products-menu");
@@ -379,5 +509,9 @@
                 });
             }
         </script>
+        <script
+            src="{{ url_for('static', filename='js/accessibility.js') }}"
+            defer
+        ></script>
     </body>
 </html>

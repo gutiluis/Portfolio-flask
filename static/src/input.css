@@ -53,3 +53,36 @@
         @apply translate-y-0;
     }
 }
+
+/* Accessibility toolbar adjustments */
+
+@layer components {
+    /* High contrast */
+    .a11y-contrast {
+        background-color: #000 !important;
+        color: #fff !important;
+    }
+
+    .a11y-contrast a,
+    .a11y-contrast button {
+        color: #ffff00 !important;
+        text-decoration: underline;
+    }
+
+    /* Grayscale */
+    .a11y-grayscale {
+        filter: grayscale(100%);
+    }
+
+    /* Inverted colors */
+    .a11y-invert {
+        filter: invert(1) hue-rotate(180deg);
+    }
+
+    /* Link highlighting */
+    .a11y-links a {
+        text-decoration: underline !important;
+        text-decoration-thickness: 2px !important;
+        text-underline-offset: 3px;
+    }
+}
