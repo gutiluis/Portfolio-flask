@@ -578,9 +578,6 @@
   .w-2 {
     width: calc(var(--spacing) * 2);
   }
-  .w-fit {
-    width: fit-content;
-  }
   .w-full {
     width: 100%;
   }
