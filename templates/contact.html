@@ -4,26 +4,14 @@
 <section class="mx-auto max-w-3xl px-6 py-12">
 
     <header class="mb-10">
-        <h1 class="text-4xl font-bold text-green-400">Contact</h1>
+        <h1 id="contact-heading" class="text-4xl font-bold text-green-400">Contact</h1>
         <p class="mt-3 text-gray-400">
             Have a question or project in mind? Send me a message.
         </p>
     </header>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-    <div class="mb-6 rounded-lg border p-4
-                {% if category == 'success' %}
-                    border-green-500 text-green-400
-                {% else %}
-                    border-red-500 text-red-400
-                {% endif %}" role="alert">
-        {{ message }}
-    </div>
-    {% endfor %}
-    {% endwith %}
-
-    <form method="POST" action="{{ url_for('contact') }}" class="space-y-6" novalidate>
+    <form method="POST" action="{{ url_for('contact') }}" class="space-y-6" aria-labelledby="contact-heading"
+        novalidate>
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
         {% if errors or general_errors %}
@@ -141,7 +129,8 @@
             <textarea id="message" name="message" rows="6" maxlength="5000"
                 aria-describedby="message-help{% if errors.get('message') %} message-error{% endif %}" {% if
                 errors.get('message') %}aria-invalid="true" {% endif %} required
-                class="w-full rounded-lg border border-green-900 bg-black p-3 text-green-400 focus:border-green-400 focus:outline-none focus:ring-1 focus:ring-green-400"></textarea>
+                class="w-full rounded-lg border border-green-900 bg-black p-3 text-green-400 focus:border-green-400 focus:outline-none focus:ring-1 focus:ring-green-400">{{
+                form_data.get('message', '') }}</textarea>
 
             {% if errors.get('message') %}
             <p id="message-error" class="mt-2 text-sm text-red-400">
