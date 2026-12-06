@@ -377,7 +377,7 @@ def contact():
         errors = {}
         general_errors = []
 
-        required_fields = ["name", "email", "subject", "country", "message"]
+        required_fields = ["email", "message"]
 
         # Required field validation
         for field in required_fields:
