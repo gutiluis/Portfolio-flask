@@ -5,10 +5,5 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
     plugins: [react(), tailwindcss()],
 
-    base: "/static/business/erp/dist/",
-
-    build: {
-        outDir: "../dist",
-        emptyOutDir: true,
-    },
+    base: "/static/business/erp/frontend/dist/",
 });
