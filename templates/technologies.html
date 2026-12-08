@@ -46,21 +46,36 @@
 
         <article class="rounded-lg border border-gray-700 bg-gray-900 p-6 transition hover:border-green-500">
             <h2 class="mb-4 text-xl font-semibold">Web Frameworks & Libraries</h2>
-            <ul class="grid grid-cols-2 gap-x-6 gap-y-2">
-                <li>Axum</li>
+            <ul class="mx-auto grid max-w-md grid-cols-2 justify-items-center gap-x-6 gap-y-2">
+                <li class="group relative flex items-center gap-3" tabindex="0">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg"
+                        width="30" height="30" alt="Axum from Rust Logo">
+                    Axum
+                    <span
+                        class="invisible absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded border border-gray-700 bg-gray-900 px-3 py-1 text-sm text-white opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100">
+                        HTTP routing and request-handling library that focuses on ergonomics and modularity
+                    </span>
+                </li>
                 <li class="flex items-center gap-3">
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg"
                         width="30" height="30" alt="">
                     Flask
                 </li>
-                <li class="flex items-center gap-3">
+                <li class="group relative flex items-center gap-3" tabindex="0">
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlalchemy/sqlalchemy-original.svg"
                         width="30" height="30" alt="">
                     SQLAlchemy
+                    <span
+                        class="invisible absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded border border-gray-700 bg-gray-900 px-3 py-1 text-sm text-white opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100">
+                        Object Relational Mapper
+                    </span>
                 </li>
-                <li class="flex items-center gap-3">
+                <li class="group relative flex items-center gap-3" tabindex="0">
                     <img src="https://101icons.com/cdn/devicon/jinja.svg" width="30" height="30" alt="">
                     Jinja2
+                    <span
+                        class="invisible absolute bottom-full left-1/2 z-10 mb-2 w-64 -translate-x-1/2 whitespace-normal rounded border border-gray-700 bg-gray-900 px-3 py-1 text-center text-sm text-white opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100">Template
+                        language and engine, for generating dynamic HTML</span>
                 </li>
                 <li class="flex items-center gap-3">
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
@@ -122,16 +137,27 @@
                 </li>
                 <li class="flex items-center gap-3">
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg"
-                        width="30" height="30" alt="Nginx logo">
+                        width="30" height="30" alt="">
                     Nginx
                 </li>
-                <li class="flex items-center gap-3">Gunicorn</li>
+                <li class="flex items-center gap-3">
+                    <img src="https://gunicorn.org/assets/gunicorn.svg" width="30" height="30" alt="">
+                    Gunicorn
+                </li>
                 <li class="flex items-center gap-3">
                     <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@master/logos/oracle.svg" width="30"
                         height="30" alt="">
                     OCI
                 </li>
-                <li class="flex items-center gap-3">Systemd</li>
+                <li class="group relative flex items-center gap-3" tabindex="0">
+                    <img src="https://brand.systemd.io/assets/page-logo.png" width="45" height="45" alt="">
+                    systemd
+
+                    <span
+                        class="invisible absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded border border-gray-700 bg-gray-900 px-3 py-1 text-sm text-white opacity-0 transition group-hover:visible group-hover:opacity-100">
+                        System and Service Manager
+                    </span>
+                </li>
                 <li class="flex items-center gap-3">Virtual Environments</li>
                 <li class="flex items-center gap-3">journalctl</li>
                 <li class="flex items-center gap-3">Virtual Machines</li>
@@ -163,9 +189,9 @@
         </article>
 
         <article class="rounded-lg border border-gray-700 bg-gray-900 p-6 transition hover:border-green-500">
-            <h2 class="mb-4 text-xl font-semibold">Data Formats & Tools</h2>
+            <h2 class="mb-4 text-xl font-semibold">Data Formats & Developer Tools</h2>
 
-            <ul class="mx-auto grid max-w-md grid-cols-2 justify-items-center gap-x-6 gap-y-2">
+            <ul class="mx-auto grid max-w-md grid-cols-2 justify-items-center gap-x-6 gap-y-3">
                 <li class="flex items-center gap-3">
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/json/json-original.svg"
                         width="30" height="30" alt="">
@@ -176,10 +202,26 @@
                         width="30" height="30" alt="">
                     YAML
                 </li>
-                <li>TOML</li>
-                <li>REST APIs</li>
-                <li>tmux</li>
-                <li>CSV</li>
+                <li class="group relative flex items-center gap-3" tabindex="0">
+                    <img src="https://raw.githubusercontent.com/toml-lang/toml/main/logos/toml.svg" width="30"
+                        height="30" alt="">
+                    TOML
+                    <span class="invisible absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap
+                        rounded border border-gray-700 bg-gray-900 px-3 py-1 text-sm text-white opacity-0 transition
+                        group-hover:visible group-hover:opacity-100 group-focus-visible:visible
+                        group-focus-visible:opacity-100">
+                        Configuration file format
+                    </span>
+                </li>
+                <li class="flex items-center gap-3">
+                    <img src="https://raw.githubusercontent.com/tmux/tmux/master/logo/tmux-logo.svg" width="30"
+                        height="30" alt="">
+                    tmux
+                </li>
+                <li class="flex items-center gap-3">
+                    <i class="fa-solid fa-file-csv" aria-hidden="true"></i>
+                    CSV
+                </li>
             </ul>
         </article>
 
@@ -222,7 +264,7 @@
 
         <article class="rounded-lg border border-gray-700 bg-gray-900 p-6 transition hover:border-green-500">
             <h2 class="mb-4 text-xl font-semibold">CI/CD & Automation</h2>
-            <ul class="mx-auto grid max-w-md grid-cols-2 justify-items-center gap-x-6 gap-y-2">
+            <ul class="flex justify-center">
                 <li class="flex items-center gap-3">
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg"
                         width="30" height="30" alt="">
@@ -232,7 +274,7 @@
         </article>
         <article class="rounded-lg border border-gray-700 bg-gray-900 p-6 transition hover:border-green-500">
             <h2 class="mb-4 text-xl font-semibold">Shell Scripting</h2>
-            <ul class="mx-auto grid max-w-md grid-cols-2 justify-items-center gap-x-6 gap-y-2">
+            <ul class="flex justify-center">
                 <li class="flex items-center gap-3">
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg"
                         width="30" height="30" alt="">
