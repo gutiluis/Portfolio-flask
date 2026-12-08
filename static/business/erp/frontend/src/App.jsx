@@ -1,5 +1,5 @@
 // file: /src/App.jsx
-// descr: static iframe integration
+// descr: static iframe integration. conditional rendering based on components state
 
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 

@@ -1,58 +1,71 @@
 // file: /public/CheckoutCancel.jsx
 // descr: react using javascript and jsx checkout cancel page
 
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from "react";
+// import { Link } from 'react-router-dom'
 
-import { cancelCheckout } from '../../api/checkout'
+import { cancelCheckout } from "../../api/checkout";
 
-function CheckoutCancel() {
+// component signature onNavigate instead of react route
+function CheckoutCancel({ onNavigate }) {
     const [message, setMessage] = useState(() => {
-        const sessionId = new URLSearchParams(window.location.search).get('session_id')
-        const cartToken = localStorage.getItem('cart_token')
+        const sessionId = new URLSearchParams(window.location.search).get(
+            "session_id",
+        );
+        const cartToken = localStorage.getItem("cart_token");
 
         return sessionId && cartToken
-            ? 'Canceling checkout...'
-            : 'Checkout was canceled. You can return to your cart to try again.'
-    })
-    const [error, setError] = useState(false)
+            ? "Canceling checkout..."
+            : "Checkout was canceled. You can return to your cart to try again.";
+    });
+    const [error, setError] = useState(false);
 
     useEffect(() => {
-        const sessionId = new URLSearchParams(window.location.search).get('session_id')
-        const cartToken = localStorage.getItem('cart_token')
+        const sessionId = new URLSearchParams(window.location.search).get(
+            "session_id",
+        );
+        const cartToken = localStorage.getItem("cart_token");
 
         if (!sessionId || !cartToken) {
-            return
+            return;
         }
 
-        let active = true
+        let active = true;
 
         cancelCheckout(cartToken, sessionId)
             .then(() => {
                 if (active) {
-                    setMessage('Your checkout session was canceled. Your cart is still available to restart checkout.')
+                    setMessage(
+                        "Your checkout session was canceled. Your cart is still available to restart checkout.",
+                    );
                 }
             })
             .catch(() => {
                 if (active) {
-                    setError(true)
-                    setMessage('We could not confirm cancellation with Stripe. Return to your cart to check checkout status.')
+                    setError(true);
+                    setMessage(
+                        "We could not confirm cancellation with Stripe. Return to your cart to check checkout status.",
+                    );
                 }
-            })
+            });
 
         return () => {
-            active = false
-        }
-    }, [])
+            active = false;
+        };
+    }, []);
 
     return (
         <main>
             <h1>Checkout Canceled</h1>
             <p role="status">{message}</p>
-            {error && <p role="alert">The checkout session may still be active.</p>}
-            <Link to="/cart">Return to cart</Link>
+            {error && (
+                <p role="alert">The checkout session may still be active.</p>
+            )}
+            <button type="button" onClick={() => onNavigate("cart")}>
+                Return to cart
+            </button>
         </main>
-    )
+    );
 }
 
-export default CheckoutCancel
+export default CheckoutCancel;
