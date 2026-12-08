@@ -4,7 +4,7 @@
     "description": "> [!WARNING] > CURRENTLY UNDER DEVELOPMENT",
     "main": "index.js",
     "scripts": {
-        "build": "tailwindcss -i ./static/src/input.css -o ./static/CSS/styles.css",
+        "build": "tailwindcss -i ./static/src/input.css -o ./static/CSS/styles.css && npm --prefix ./static/business/erp/frontend run build",
         "watch": "tailwindcss -i ./static/src/input.css -o ./static/CSS/styles.css --watch",
         "test": "echo \"Error: no test specified\" && exit 1"
     },
