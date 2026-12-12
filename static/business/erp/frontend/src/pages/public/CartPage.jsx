@@ -365,7 +365,7 @@ function CartPage({ onNavigate }) {
                     <div className="grid gap-6 sm:grid-cols-2">
                         <div>
                             <label
-                                htmlFor="shipping-counry"
+                                htmlFor="shipping-country"
                                 className="block text-sm font-medium text-gray-700"
                             >
                                 Country
