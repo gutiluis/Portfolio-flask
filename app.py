@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # file: app.py
 """Flask with relational db creation for the portfolio site."""
-
+import secrets
 from dotenv import load_dotenv
-from datetime import datetime
-from flask import render_template, url_for, request, redirect, abort, flash, jsonify
+from datetime import datetime, timezone
+from flask import render_template, url_for, request, redirect, abort, flash, jsonify, make_response, render_template_string
 from flask_login import (
     login_required,
     current_user,
@@ -109,7 +109,68 @@ def login():
         ), 401
 
     return render_template("login.html")
+@app.route("/erp-launch", methods=["GET"])
+@login_required
+def erp_sso():
+    if not current_user.is_owner:
+        abort(403)
 
+    email = (current_user.email or "").strip()
+    if not email:
+        abort(403)
+
+    secret = os.getenv("ERP_SSO_SECRET")
+    if not secret:
+        abort(503)
+
+    now = int(datetime.now(timezone.utc).timestamp())
+
+    payload = {
+        "sub": email,
+        "aud": "erp-admin",
+        "iss": "portfolio-flask",
+        "iat": now,
+        "exp": now + 60,
+        "jti": secrets.token_hex(32),
+    }
+
+    serializer = URLSafeTimedSerializer(
+        secret,
+        salt="portfolio-erp-sso",
+    )
+    token = serializer.dumps(payload)
+
+    response = make_response(
+        render_template_string(
+            """
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="referrer" content="no-referrer">
+                <title>Opening ERP</title>
+            </head>
+            <body>
+                <form id="erp-sso" method="POST"
+                      action="/erp/auth/sso/consume">
+                    <input type="hidden" name="token" value="{{ token }}">
+                    <noscript>
+                        <button type="submit">Continue to ERP</button>
+                    </noscript>
+                </form>
+                <script>
+                    document.getElementById("erp-sso").submit();
+                </script>
+            </body>
+            </html>
+            """,
+            token=token,
+        )
+    )
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["Referrer-Policy"] = "no-referrer"
+
+    return response
 
 @app.route("/logout", methods=["POST"])
 @login_required

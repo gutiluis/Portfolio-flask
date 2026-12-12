@@ -7,6 +7,10 @@ function ProductCard({ product, onAddToCart }) {
         // jsx elements
         // tailwind CSS classes
         <article className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+	{product.image_url && (
+	    <img src={product.image_url} alt={product.name} loading="lazy" className="mb-4 h-48 w-full rounded-md object-contain"
+            />
+	)}
             <div className="mb-4">
                 <h2 className="text-xl font-semibold text-gray-900">
                     {product.name}
