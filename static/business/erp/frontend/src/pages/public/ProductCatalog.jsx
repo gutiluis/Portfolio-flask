@@ -11,6 +11,7 @@ function ProductCatalog({ onNavigate }) {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [cartMessage, setCartMessage] = useState("");
     // survive page refresh // initialize react state
     const [cartToken, setCartToken] = useState(() =>
         localStorage.getItem("cart_token"),
@@ -77,7 +78,10 @@ function ProductCatalog({ onNavigate }) {
             setCartToken(newCartToken);
             localStorage.setItem("cart_token", newCartToken);
             setError(null);
+            setCartMessage("Product added to cart.");
+            setTimeout(() => setCartMessage(""), 3000);
         } catch {
+            setCartMessage("");
             setError("Unable to add product to cart.");
         }
     }
@@ -112,6 +116,11 @@ function ProductCatalog({ onNavigate }) {
                     View Cart
                 </button>
             </header>
+            {cartMessage && (
+		<p role="status" aria-live="polite" className="mb-6 rounded-md border border-green-200 bg-green-50 p-3 text-green-800">
+                    {cartMessage}
+		</p>
+            )}
 
             <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {products.map((product) => (
