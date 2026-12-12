@@ -372,7 +372,7 @@ function CartPage({ onNavigate }) {
                             </label>
                             <CountrySelect
                                 onChange={handleCountryChange}
-                                placeholder="Select a country"
+                                placeHolder="Select a country"
                                 showFlag
                                 containerClassName="mt-1 w-full"
                                 inputClassName="w-full rounded-md border border-gray-300 px-3 py-2"
