@@ -2,6 +2,11 @@
 // descr: Cart Page. has an api helper /api/checkout.js
 
 import { useEffect, useState } from "react";
+import {
+    CountrySelect,
+    StateSelect,
+    CitySelect,
+} from "react-country-state-city";
 import { getCart, updateCartItem, deleteCartItem } from "../../api/cart";
 //import { Link } from "react-router-dom";
 import { createCheckout } from "../../api/checkout";
@@ -17,6 +22,7 @@ function CartPage({ onNavigate }) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     // api/checkout
+    // shipping address state
     const [shippingAddress, setShippingAddress] = useState({
         address1: "",
         address2: "",
@@ -25,6 +31,8 @@ function CartPage({ onNavigate }) {
         zipCode: "",
         state: "",
     });
+    const [selectedCountry, setSelectedCountry] = useState(null);
+    const [selectedState, setSelectedState] = useState(null);
     const [checkoutLoading, setCheckoutLoading] = useState(false);
     const [checkoutError, setCheckoutError] = useState(null);
 
@@ -170,6 +178,30 @@ function CartPage({ onNavigate }) {
         setShippingAddress((currentAddress) => ({
             ...currentAddress,
             [name]: value,
+        }));
+    }
+    function handleCountryChange(country) {
+        setSelectedCountry(country);
+        setSelectedState(null);
+        setShippingAddress((currentAddress) => ({
+            ...currentAddress,
+            country: country.iso2,
+            state: "",
+            city: "",
+        }));
+    }
+    function handleStateChange(state) {
+        setSelectedState(state);
+        setShippingAddress((currentAddress) => ({
+            ...currentAddress,
+            state: state.name,
+            city: "",
+        }));
+    }
+    function handleCityChange(city) {
+        setShippingAddress((currentAddress) => ({
+            ...currentAddress,
+            city: city.name,
         }));
     }
 
@@ -333,46 +365,50 @@ function CartPage({ onNavigate }) {
                     <div className="grid gap-6 sm:grid-cols-2">
                         <div>
                             <label
-                                htmlFor="shipping-country"
+                                htmlFor="shipping-counry"
                                 className="block text-sm font-medium text-gray-700"
                             >
                                 Country
                             </label>
-
-                            <select
-                                id="shipping-country"
-                                name="country"
+                            <CountrySelect
+                                onChange={handleCountryChange}
+                                placeholder="Select a country"
+                                showFlag
+                                containerClassName="mt-1 w-full"
+                                inputClassName="w-full rounded-md border border-gray-300 px-3 py-2"
                                 required
-                                value={shippingAddress.country}
-                                onChange={handleShippingChange}
-                                className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
-                            >
-                                <option value="">Select a Country</option>
-                                <option value="US">United States</option>
-                                <option value="CA">Canada</option>
-                                <option value="MX">Mexico</option>
-                            </select>
+                            />
                         </div>
-
                         <div>
                             <label
                                 htmlFor="shipping-state"
                                 className="block text-sm font-medium text-gray-700"
                             >
-                                State
+                                State / Province
                             </label>
-
-                            <input
-                                id="shipping-state"
-                                name="state"
-                                type="text"
-                                required
-                                value={shippingAddress.state}
-                                onChange={handleShippingChange}
-                                className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
-                            />
+                            {selectedCountry?.hasStates ? (
+                                <StateSelect
+                                    countryid={selectedCountry.id}
+                                    onChange={handleStateChange}
+                                    placeHolder="Select a state"
+                                    containerClassName="mt-1 w-full"
+                                    inputClassName="w-full rounded-md border border-gray-300 px-3 py-2"
+                                    required
+                                />
+                            ) : (
+                                <input
+                                    id="shipping-state"
+                                    name="state"
+                                    type="text"
+                                    value={shippingAddress.state}
+                                    onChange={handleShippingChange}
+                                    placeholder="State / Province"
+                                    required
+                                    disabled={!selectedCountry}
+                                    className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
+                                />
+                            )}
                         </div>
-
                         <div>
                             <label
                                 htmlFor="shipping-city"
@@ -380,18 +416,35 @@ function CartPage({ onNavigate }) {
                             >
                                 City
                             </label>
-
-                            <input
-                                id="shipping-city"
-                                name="city"
-                                type="text"
-                                required
-                                value={shippingAddress.city}
-                                onChange={handleShippingChange}
-                                className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
-                            />
+                            {selectedCountry?.hasStates &&
+                            selectedState?.hasCities ? (
+                                <CitySelect
+                                    countryid={selectedCountry.id}
+                                    stateid={selectedState.id}
+                                    onChange={handleCityChange}
+                                    placeHolder="Select a city"
+                                    containerClassName="mt-1 w-full"
+                                    inputClassName="w-full rounded-md border border-gray-300 px-3 py-2"
+                                    required
+                                />
+                            ) : (
+                                <input
+                                    id="shipping-city"
+                                    name="city"
+                                    type="text"
+                                    value={shippingAddress.city}
+                                    onChange={handleShippingChange}
+                                    placeholder="City"
+                                    required
+                                    disabled={
+                                        !selectedCounty ||
+                                        (selectedCountry.hasStates &&
+                                            !selectedStates)
+                                    }
+                                    className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
+                                />
+                            )}
                         </div>
-
                         <div>
                             <label
                                 htmlFor="shipping-zip-code"
