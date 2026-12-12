@@ -104,7 +104,6 @@ function ProductCatalog({ onNavigate }) {
                         Browse our available products.
                     </p>
                 </div>
-                // unique button callback prop with components
                 <button
                     type="button"
                     onClick={() => onNavigate("cart")}
