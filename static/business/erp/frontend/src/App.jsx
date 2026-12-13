@@ -8,6 +8,20 @@ import CheckoutCancel from "./pages/public/CheckoutCancel";
 import CheckoutSuccess from "./pages/public/CheckoutSuccess";
 import ProductCatalog from "./pages/public/ProductCatalog";
 
+function getIinitialPage() {
+    const checkout = new URLSearchParams(
+        window.location.search
+    ).get("checkout");
+    if (checkout === "success") {
+        return "checkout/success";
+    }
+    if (checkout === "cance") {
+        return "checkout/cancel";
+    }
+    return "catalog";
+}
+
+
 function App() {
     const [page, setPage] = useState("catalog");
     switch (page) {
