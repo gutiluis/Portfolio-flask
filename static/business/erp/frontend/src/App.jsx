@@ -15,7 +15,7 @@ function App() {
             return <CartPage onNavigate={setPage} />;
 	case "checkout/success":
             return <CheckoutSuccess onNavigate={setPage} />;
-        case "checkout/cancel";
+        case "checkout/cancel":
             return <CheckoutCancel onNavigate={setPage} />;
         default:
             return <ProductCatalog onNavigate={setPage} />;

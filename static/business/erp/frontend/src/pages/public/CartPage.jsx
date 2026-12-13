@@ -14,7 +14,7 @@ import { createCheckout } from '../../api/checkout'
 
 
 // SPA fallback to component
-function CartPage({ onNaviget }) {
+function CartPage({ onNavigate }) {
     // useState can obly be called at the top level of the component or own hook
     // use array destructuring
     // cart state variable declarations
