@@ -69,9 +69,39 @@
     <section class="mb-12">
         <h2 class="mb-5 text-2xl font-bold">SaaS ERP</h2>
         <iframe id="erp-frame" src="{{ url_for('static', filename='business/erp/frontend/dist/index.html') }}"
-            title="SaaS ERP Demo" class="w-full border border-green-400" loading="lazy">
+            title="SaaS ERP Demo" class="w-full min-h-[600px] border border-green-400" loading="lazy">
         </iframe>
     </section>
+    <script>
+        (() => {
+            const frame = document.getElementById("erp-frame");
+            if (!frame) return;
+            frame.addEventListener("load", () => {
+                const frameDocument = frame.contentDocument;
+                if (!frameDocument) return;
+                const resizeFrame = () => {
+                    const body = frameDocument.body;
+                    const root = frameDocument.documentElement;
+                    const height = Math.max(
+                        body.scrollHeight,
+                        root.scrollHeight,
+                        body.offsetHeight,
+                        root.offsetHeight,
+                        600
+                    );
+                    frame.style.height = `${height}px`;
+                };
+                const observer = new ResizeObserver(resizeFrame);
+                observer.observe(frameDocument.body);
+                observer.observe(frameDocument.documentElement);
+                frameDocument.defaultView.addEventListener(
+                    "resize",
+                    resizeFrame
+                );
+                resizeFrame();
+            });
+        })();
+    </script>
     {% endif %}
 
     {% if project.title == "Rental Accounting System" %}
