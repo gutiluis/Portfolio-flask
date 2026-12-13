@@ -9,13 +9,12 @@ import {
     updateCartItem,
     deleteCartItem,
 } from '../../api/cart'
-import { Link } from 'react-router-dom'
 import { createCheckout } from '../../api/checkout'
 
 
 
-
-function CartPage() {
+// SPA fallback to component
+function CartPage({ onNaviget }) {
     // useState can obly be called at the top level of the component or own hook
     // use array destructuring
     // cart state variable declarations
@@ -149,12 +148,12 @@ function CartPage() {
                     Your cart is empty.
                 </p>
 
-                <Link
-                    to="/"
+                <button
+                    onClick={() => onNavigate("catalog")}
                     className="mt-6 inline-block font-medium text-blue-700 hover:text-blue-900"
                 >
                     Continue Shopping
-                </Link>
+                </button>
             </main>
         )
     }

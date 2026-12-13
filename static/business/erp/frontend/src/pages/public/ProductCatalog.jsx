@@ -6,10 +6,11 @@
 import { useEffect, useState } from 'react'
 import { getProducts } from '../../api/products'
 import { createCart, addCartItem } from '../../api/cart'
-import { Link } from 'react-router-dom'
 import ProductCard from '../../components/ProductCard'
 
-function ProductCatalog() {
+
+// onNavigate parameter as component signature for Single page application SPA
+function ProductCatalog({ onNavigate }) {
     const [products, setProducts] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
@@ -112,12 +113,9 @@ function ProductCatalog() {
                     </p>
                 </div>
 
-                <Link
-                    to="/cart"
-                    className="font-medium text-blue-700 hover:text-blue-900"
-                >
+                <button onClick={() => onNavigate("cart")}>
                     View cart
-                </Link>
+                </button>
             </header>
 
             <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
