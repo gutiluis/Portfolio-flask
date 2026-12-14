@@ -1,46 +1,43 @@
 // file: ProductCatalog.jsx
 // descr: indirect API call. react page/component which triggers the API call. 4 different Product UI states
 
-
-
-import { useEffect, useState } from 'react'
-import { getProducts } from '../../api/products'
-import { createCart, addCartItem } from '../../api/cart'
-import ProductCard from '../../components/ProductCard'
-
+import { useEffect, useState } from "react";
+import { getProducts } from "../../api/products";
+import { createCart, addCartItem } from "../../api/cart";
+import ProductCard from "../../components/ProductCard";
 
 // onNavigate parameter as component signature for Single page application SPA
 function ProductCatalog({ onNavigate }) {
-    const [products, setProducts] = useState([])
-    const [loading, setLoading] = useState(true)
-    const [error, setError] = useState(null)
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [successMessage, setSuccessMessage] = useState("");
+    const [error, setError] = useState(null);
     // survive page refresh // initialize react state
-    const [cartToken, setCartToken] = useState(
-        () => localStorage.getItem('cart_token')
-    )
-
+    const [cartToken, setCartToken] = useState(() =>
+        localStorage.getItem("cart_token"),
+    );
 
     useEffect(() => {
         async function loadProducts() {
             try {
-                const data = await getProducts()
-                setProducts(data)
+                const data = await getProducts();
+                setProducts(data);
             } catch {
-                setError('Unable to load products.')
+                setError("Unable to load products.");
             } finally {
-                setLoading(false)
+                setLoading(false);
             }
         }
 
-        loadProducts()
-    }, [])
+        loadProducts();
+    }, []);
 
     if (loading) {
         return (
             <main className="mx-auto max-w-7xl px-6 py-12">
                 <p className="text-gray-600">Loading products...</p>
             </main>
-        )
+        );
     }
 
     if (error) {
@@ -53,51 +50,49 @@ function ProductCatalog({ onNavigate }) {
                     {error}
                 </p>
             </main>
-        )
+        );
     }
 
     async function handleAddToCart(productVariantId) {
+        setSuccessMessage("");
+        setError(null);
         try {
-            let data
+            let data;
 
             if (cartToken) {
                 try {
-                    data = await addCartItem(cartToken, productVariantId, 1)
+                    data = await addCartItem(cartToken, productVariantId, 1);
                 } catch (error) {
                     if (error.status !== 404) {
-                        throw error
+                        throw error;
                     }
 
-                    localStorage.removeItem('cart_token')
-                    setCartToken(null)
+                    localStorage.removeItem("cart_token");
+                    setCartToken(null);
                 }
             }
 
             if (!data) {
-                data = await createCart(productVariantId, 1)
+                data = await createCart(productVariantId, 1);
             }
 
-            const newCartToken = data.cart_token
-            setCartToken(newCartToken)
-            localStorage.setItem('cart_token', newCartToken)
-            setError(null)
+            const newCartToken = data.cart_token;
+            setCartToken(newCartToken);
+            localStorage.setItem("cart_token", newCartToken);
+            setSuccessMessage("Product added successfully to cart...");
         } catch {
-            setError('Unable to add product to cart.')
+            setError("Unable to add product to cart.");
         }
     }
 
     if (products.length === 0) {
         return (
             <main className="mx-auto max-w-7xl px-6 py-12">
-                <h1 className="text-3xl font-bold text-gray-900">
-                    Products
-                </h1>
+                <h1 className="text-3xl font-bold text-gray-900">Products</h1>
 
-                <p className="mt-4 text-gray-600">
-                    No products available.
-                </p>
+                <p className="mt-4 text-gray-600">No products available.</p>
             </main>
-        )
+        );
     }
 
     return (
@@ -113,10 +108,18 @@ function ProductCatalog({ onNavigate }) {
                     </p>
                 </div>
 
-                <button onClick={() => onNavigate("cart")}>
-                    View cart
-                </button>
+                <button onClick={() => onNavigate("cart")}>View cart</button>
             </header>
+            {successMessage && (
+                <p role="status" className="text-green-600 text-sm mt-2">
+                    {successMessage}
+                </p>
+            )}
+            {error && (
+                <p role="alert" className="text-red-600 text-sm mt-2">
+                    {error}
+                </p>
+            )}
 
             <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {products.map((product) => (
@@ -128,7 +131,7 @@ function ProductCatalog({ onNavigate }) {
                 ))}
             </section>
         </main>
-    )
+    );
 }
 
-export default ProductCatalog
+export default ProductCatalog;
