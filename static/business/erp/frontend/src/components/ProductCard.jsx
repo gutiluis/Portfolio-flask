@@ -7,29 +7,30 @@ function ProductCard({ product, onAddToCart }) {
         // jsx elements
         // tailwind CSS classes
         <article className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+            {product.image_url && (
+                <div className="mb-4 flex h-48 w-full items-center justify-center rounded-md bg-white p-3">
+                    <img
+                        src={product.image_url}
+                        alt={product.name}
+                        loading="lazy"
+                        className="max-h-full max-w-full object-cotain"
+                    />
+                </div>
+            )}
             <div className="mb-4">
                 <h2 className="text-xl font-semibold text-gray-900">
                     {product.name}
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
-                    {product.category}
-                </p>
-                <p className="mt-1 text-sm text-gray-500">
-                    {product.brand}
-                </p>
+                <p className="mt-1 text-sm text-gray-500">{product.category}</p>
+                <p className="mt-1 text-sm text-gray-500">{product.brand}</p>
             </div>
 
-            <p className="mb-5 text-gray-700">
-                {product.description}
-            </p>
+            <p className="mb-5 text-gray-700">{product.description}</p>
 
             <div className="space-y-3">
                 {product.variants.map((variant) => (
-                    <div
-                        key={variant.id}
-                        className="rounded-md bg-gray-50 p-4"
-                    >
+                    <div key={variant.id} className="rounded-md bg-gray-50 p-4">
                         <div className="flex items-center justify-between">
                             <span className="font-semibold text-gray-900">
                                 Price: ${variant.price}
@@ -53,14 +54,13 @@ function ProductCard({ product, onAddToCart }) {
                         )}
 
                         <p
-                            className={`mt-2 text-sm font-medium ${variant.is_in_stock
-                                ? 'text-green-700'
-                                : 'text-red-700'
-                                }`}
+                            className={`mt-2 text-sm font-medium ${
+                                variant.is_in_stock
+                                    ? "text-green-700"
+                                    : "text-red-700"
+                            }`}
                         >
-                            {variant.is_in_stock
-                                ? 'In stock'
-                                : 'Out of stock'}
+                            {variant.is_in_stock ? "In stock" : "Out of stock"}
                         </p>
 
                         {variant.is_in_stock && (
@@ -76,7 +76,7 @@ function ProductCard({ product, onAddToCart }) {
                 ))}
             </div>
         </article>
-    )
+    );
 }
 
-export default ProductCard
+export default ProductCard;

@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { getProducts } from "../../api/products";
-import { createCart, addCartItem } from "../../api/cart";
+import { createCart, getCart, addCartItem } from "../../api/cart";
 import ProductCard from "../../components/ProductCard";
 
 // onNavigate parameter as component signature for Single page application SPA
@@ -11,11 +11,32 @@ function ProductCatalog({ onNavigate }) {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [successMessage, setSuccessMessage] = useState("");
+    const [cartCount, setCartCount] = useState(0);
     const [error, setError] = useState(null);
     // survive page refresh // initialize react state
     const [cartToken, setCartToken] = useState(() =>
         localStorage.getItem("cart_token"),
     );
+    useEffect(() => {
+        async function loadCartCount() {
+            if (!cartToken) {
+                setCartCount(0);
+                return;
+            }
+            try {
+                const data = await getCart(cartToken);
+                setCartCount(
+                    data.items.reduce(
+                        (total, item) => total + item.quantity,
+                        0,
+                    ),
+                );
+            } catch {
+                setCartCount(0);
+            }
+        }
+        loadCartCount();
+    }, [cartToken]);
 
     useEffect(() => {
         async function loadProducts() {
@@ -79,6 +100,13 @@ function ProductCatalog({ onNavigate }) {
             const newCartToken = data.cart_token;
             setCartToken(newCartToken);
             localStorage.setItem("cart_token", newCartToken);
+            const cartData = await getCart(newCartToken);
+            setCartCount(
+                cartData.items.reduce(
+                    (total, item) => total + item.quantity,
+                    0,
+                ),
+            );
             setSuccessMessage("Product added successfully to cart!");
         } catch {
             setError("Unable to add product to cart.");
@@ -108,7 +136,18 @@ function ProductCatalog({ onNavigate }) {
                     </p>
                 </div>
 
-                <button onClick={() => onNavigate("cart")}>View cart</button>
+                <button
+                    onClick={() => onNavigate("cart")}
+                    className="inline-flex items-center gap-2 rounded-md bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
+                >
+                    <i className="fa-solid fa-cart-shopping"></i>
+                    View cart
+                    {cartCount > 0 && (
+                        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-xs font-bold text-gray-900">
+                            {cartCount}
+                        </span>
+                    )}
+                </button>
             </header>
             {successMessage && (
                 <p
@@ -129,7 +168,7 @@ function ProductCatalog({ onNavigate }) {
                 </p>
             )}
 
-            <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <section className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {products.map((product) => (
                     <ProductCard
                         key={product.product_id}
