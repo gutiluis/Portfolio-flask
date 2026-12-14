@@ -68,37 +68,20 @@
     {% if project.title == "SaaS ERP" %}
     <section class="mb-12">
         <h2 class="mb-5 text-2xl font-bold">SaaS ERP</h2>
-        <iframe id="erp-frame" src="{{ url_for('static', filename='business/erp/frontend/dist/index.html') }}"
-            title="SaaS ERP Demo" class="w-full min-h-[600px] border border-green-400" loading="lazy">
+        <!-- change src to production -->
+        <iframe id="erp-frame" src="http://127.0.0.1:5173/" title="SaaS ERP Demo"
+            class="w-full min-h-[600px] border border-green-400" loading="lazy">
         </iframe>
     </section>
     <script>
         (() => {
             const frame = document.getElementById("erp-frame");
             if (!frame) return;
-            frame.addEventListener("load", () => {
-                const frameDocument = frame.contentDocument;
-                if (!frameDocument) return;
-                const resizeFrame = () => {
-                    const body = frameDocument.body;
-                    const root = frameDocument.documentElement;
-                    const height = Math.max(
-                        body.scrollHeight,
-                        root.scrollHeight,
-                        body.offsetHeight,
-                        root.offsetHeight,
-                        600
-                    );
-                    frame.style.height = `${height}px`;
-                };
-                const observer = new ResizeObserver(resizeFrame);
-                observer.observe(frameDocument.body);
-                observer.observe(frameDocument.documentElement);
-                frameDocument.defaultView.addEventListener(
-                    "resize",
-                    resizeFrame
-                );
-                resizeFrame();
+            window.addEventListener("message", (event) => {
+                if (event.origin !== "http://127.0.0.1:5173") return;
+                if (event.source !== frame.contentWindow) return;
+                if (event.data.type !== "erp-frame-height") return;
+                frame.style.height = `${Math.max(event.data.height, 600)}px`;
             });
         })();
     </script>

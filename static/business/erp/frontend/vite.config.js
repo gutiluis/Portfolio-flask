@@ -10,4 +10,16 @@ export default defineConfig({
     // generate relative path assets for dynamic route in flask portfolio
     base: "./",
     plugins: [react(), tailwindcss()],
+    server: {
+        host: "127.0.0.1",
+        port: 5173,
+
+        proxy: {
+            "/api": {
+                target: "https://technobool.duckdns.org",
+                changeOrigin: true,
+                secure: true,
+            },
+        },
+    },
 });
