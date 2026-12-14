@@ -79,7 +79,7 @@ function ProductCatalog({ onNavigate }) {
             const newCartToken = data.cart_token;
             setCartToken(newCartToken);
             localStorage.setItem("cart_token", newCartToken);
-            setSuccessMessage("Product added successfully to cart...");
+            setSuccessMessage("Product added successfully to cart!");
         } catch {
             setError("Unable to add product to cart.");
         }
@@ -111,7 +111,15 @@ function ProductCatalog({ onNavigate }) {
                 <button onClick={() => onNavigate("cart")}>View cart</button>
             </header>
             {successMessage && (
-                <p role="status" className="text-green-600 text-sm mt-2">
+                <p
+                    role="status"
+                    aria-live="polite"
+                    className="flex items-center gap-2 mt-2 text-sm font-medium text-green-600"
+                >
+                    <i
+                        className="fa-solid fa-circle-check"
+                        aria-hidden="true"
+                    ></i>
                     {successMessage}
                 </p>
             )}
