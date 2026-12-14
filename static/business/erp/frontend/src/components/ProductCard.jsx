@@ -18,7 +18,7 @@ function ProductCard({ product, onAddToCart }) {
                 </div>
             )}
             <div className="mb-4">
-                <h2 className="text-xl font-semibold text-gray-900">
+                <h2 className="text-xl font-semibold text-black">
                     {product.name}
                 </h2>
 
