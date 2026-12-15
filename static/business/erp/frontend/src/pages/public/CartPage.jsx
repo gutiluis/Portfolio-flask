@@ -209,7 +209,7 @@ function CartPage({ onNavigate }) {
 
     return (
         <main className="mx-auto max-w-7xl px-6 py-12">
-            <h1 className="text-3xl font-bold text-gray-900">Your cart</h1>
+            <h1 className="text-3xl font-bold text-white">Your cart</h1>
 
             <section className="mt-8 space-y-4">
                 {cart.items.map((item) => (
