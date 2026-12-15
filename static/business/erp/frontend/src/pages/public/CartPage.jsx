@@ -195,7 +195,7 @@ function CartPage({ onNavigate }) {
         setSelectedState(state);
         setShippingAddress((currentAddress) => ({
             ...currentAddress,
-            state: state.iso2,
+            state: state.state_code,
             city: "",
         }));
     }
