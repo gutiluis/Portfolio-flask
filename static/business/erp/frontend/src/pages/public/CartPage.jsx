@@ -227,13 +227,15 @@ function CartPage({ onNavigate }) {
                                         className="h-20 w-20 rounded-md object-contain bg-white"
                                     />
                                 )}
-                                <h2 className="font-semibold text-gray-900">
-                                    {item.product_name}
-                                </h2>
+                                <div>
+                                    <h2 className="font-semibold text-gray-900">
+                                        {item.product_name}
+                                    </h2>
 
-                                <p className="mt-1 text-sm text-gray-600">
-                                    Unit price: ${item.unit_price}
-                                </p>
+                                    <p className="mt-1 text-sm text-gray-600">
+                                        Unit price: ${item.unit_price}
+                                    </p>
+                                </div>
                             </div>
 
                             <button
