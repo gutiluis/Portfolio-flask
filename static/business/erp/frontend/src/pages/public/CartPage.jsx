@@ -209,7 +209,7 @@ function CartPage({ onNavigate }) {
         setSelectedState(state)
         setShippingAddress((currentAddress) => ({
             ...currentAddress,
-            state: state.name,
+            state: state.iso2,
             city: '',
         }))
     }
@@ -410,57 +410,44 @@ function CartPage({ onNavigate }) {
 			            placeHolder="Select a state"
 			            containerClassName="mt-1 w-full"
 			            inputClassName="w-full rounded-md border border-gray-300 px-3 py-2"
-		            required
-		        />
-		    ) : (
-		        <input
-		            id="shipping-state"
-		            name="state"
-		            type="text"
-		            value={shippingAddress.state}
-		            onChange={handleShippingChange}
-		            placeholder="State / Province"
-		            required
-		            disabled={!selectedCountry}
-		            className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
-		        />
-		    )}
-		</div>
-
-		<div>
-		    <label
-		        htmlFor="shipping-city"
-		        className="block text-sm font-medium text-gray-700"
-		    >
-		        City
-		    </label>
-		    {selectedCountry?.hasStates && selectedState?.hasCities ? (
-		        <CitySelect
-		            countryid={selectedCountry.id}
-		            stateid={selectedState.id}
-		            onChange={handleCityChange}
-		            placeHolder="Select a city"
-		            containerClassName="mt-1 w-full"
-		            inputClassName="w-full rounded-md border border-gray-300 px-3 py-2"
-		            required
-		        />
-		    ) : (
-		        <input
-		            id="shipping-city"
-		            name="city"
-		            type="text"
-		            value={shippingAddress.city}
-		            onChange={handleShippingChange}
-		            placeholder="City"
-		            required
-		            disabled={
-				!selectedCountry ||
-		                (selectedCountry.hasStates && !selectedState)
-		            }
-		            className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
-		        />
-		    )}
-		</div>
+		                required
+		            />
+                )}
+            </div>
+            <div>
+                <label
+                    htmlFor="shipping-city"
+                    className="block text-sm font-medium text-gray-700"
+                >
+                    City
+                </label>
+                {selectedCountry?.hasStates && selectedState?.hasCities ? (
+                    <CitySelect
+                        countryid={selectedCountry.id}
+                        statedid={selectedState.id}
+                        onChange={handleCityChange}
+                        placeHolder="Select a city"
+                        containerClassName="mt-1 w-full"
+                        inputClassName="w-full rounded-md border border-gray-300 px-3 py-3"
+                        required
+                    />
+                ) : (
+                    <input
+                        id="shippint-city"
+                        name="city"
+                        type="text"
+                        value={shippingAddress.city}
+                        onChange={handleShippingChange}
+                        placeholder="City"
+                        required
+                        disabled={
+                            !selectedCountry ||
+                            (selectedCountry.hasStates && !selectedState)
+                        }
+                        className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
+                    />
+		        )}
+            </div>
 
                         <div>
                             <label
