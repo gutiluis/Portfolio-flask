@@ -207,6 +207,12 @@ function CartPage({ onNavigate }) {
         }));
     }
 
+    const showState = selectedCountry?.hasStates;
+    const showCity =
+        selectedCountry && (!selectedCountry.hasStates || selectedState);
+    const showZipCode = showCity && Boolean(shippingAddress.city);
+    const showStreetAddress =
+        showZipCode && Boolean(shippingAddress.zipCode.trim());
     return (
         <main className="mx-auto max-w-7xl px-6 py-12">
             <h1 className="text-3xl font-bold text-white">Your cart</h1>
@@ -337,43 +343,6 @@ function CartPage({ onNavigate }) {
                         </p>
                     )}
 
-                    <div>
-                        <label
-                            htmlFor="shipping-address-1"
-                            className="block text-sm font-medium text-gray-700"
-                        >
-                            Address
-                        </label>
-
-                        <input
-                            id="shipping-address-1"
-                            name="address1"
-                            type="text"
-                            required
-                            value={shippingAddress.address1}
-                            onChange={handleShippingChange}
-                            className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
-                        />
-                    </div>
-
-                    <div>
-                        <label
-                            htmlFor="shipping-address-2"
-                            className="block text-sm font-medium text-gray-700"
-                        >
-                            Address 2
-                        </label>
-
-                        <input
-                            id="shipping-address-2"
-                            name="address2"
-                            type="text"
-                            value={shippingAddress.address2}
-                            onChange={handleShippingChange}
-                            className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
-                        />
-                    </div>
-
                     <div className="grid gap-6 sm:grid-cols-2">
                         <div>
                             <label
@@ -391,7 +360,7 @@ function CartPage({ onNavigate }) {
                                 required
                             />
                         </div>
-                        {selectedCountry?.hasStates && (
+                        {showState && (
                             <div>
                                 <label
                                     htmlFor="shipping-state"
@@ -409,62 +378,102 @@ function CartPage({ onNavigate }) {
                                 />
                             </div>
                         )}
-                        <div>
-                            <label
-                                htmlFor="shipping-city"
-                                className="block text-sm font-medium text-gray-700"
-                            >
-                                City
-                            </label>
-                            {selectedCountry?.hasStates &&
-                            selectedState?.hasCities ? (
-                                <CitySelect
-                                    countryid={selectedCountry.id}
-                                    stateid={selectedState.id}
-                                    onChange={handleCityChange}
-                                    placeHolder="Select a city"
-                                    containerClassName="mt-1 w-full"
-                                    inputClassName="w-full rounded-md border border-gray-300 px-3 py-3"
-                                    required
-                                />
-                            ) : (
+                        {showCity && (
+                            <div>
+                                <label
+                                    htmlFor="shipping-city"
+                                    className="block text-sm font-medium text-gray-700"
+                                >
+                                    City
+                                </label>
+                                {selectedCountry?.hasStates &&
+                                selectedState?.hasCities ? (
+                                    <CitySelect
+                                        countryid={selectedCountry.id}
+                                        stateid={selectedState.id}
+                                        onChange={handleCityChange}
+                                        placeHolder="Select a city"
+                                        containerClassName="mt-1 w-full"
+                                        inputClassName="w-full rounded-md border border-gray-300 px-3 py-3"
+                                        required
+                                    />
+                                ) : (
+                                    <input
+                                        id="shipping-city"
+                                        name="city"
+                                        type="text"
+                                        value={shippingAddress.city}
+                                        onChange={handleShippingChange}
+                                        placeholder="City"
+                                        required
+                                        disabled={
+                                            !selectedCountry ||
+                                            (selectedCountry.hasStates &&
+                                                !selectedState)
+                                        }
+                                        className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
+                                    />
+                                )}
+                            </div>
+                        )}
+                        {showZipCode && (
+                            <div>
+                                <label
+                                    htmlFor="shipping-zip-code"
+                                    className="block text-sm font-medium text-gray-700"
+                                >
+                                    ZIP code
+                                </label>
+
                                 <input
-                                    id="shipping-city"
-                                    name="city"
+                                    id="shipping-zip-code"
+                                    name="zipCode"
                                     type="text"
-                                    value={shippingAddress.city}
-                                    onChange={handleShippingChange}
-                                    placeholder="City"
                                     required
-                                    disabled={
-                                        !selectedCountry ||
-                                        (selectedCountry.hasStates &&
-                                            !selectedState)
-                                    }
+                                    value={shippingAddress.zipCode}
+                                    onChange={handleShippingChange}
                                     className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
                                 />
-                            )}
-                        </div>
+                            </div>
+                        )}
+                        {showStreetAddress && (
+                            <>
+                                <div>
+                                    <label
+                                        htmlFor="shipping-address-1"
+                                        className="block text-sm font-medium text-gray-700"
+                                    >
+                                        Address
+                                    </label>
 
-                        <div>
-                            <label
-                                htmlFor="shipping-zip-code"
-                                className="block text-sm font-medium text-gray-700"
-                            >
-                                ZIP code
-                            </label>
+                                    <input
+                                        id="shipping-address-1"
+                                        name="address1"
+                                        type="text"
+                                        required
+                                        value={shippingAddress.address1}
+                                        onChange={handleShippingChange}
+                                        className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
+                                    />
 
-                            <input
-                                id="shipping-zip-code"
-                                name="zipCode"
-                                type="text"
-                                required
-                                value={shippingAddress.zipCode}
-                                onChange={handleShippingChange}
-                                className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
-                            />
-                        </div>
+                                    <label
+                                        htmlFor="shipping-address-2"
+                                        className="block text-sm font-medium text-gray-700"
+                                    >
+                                        Address 2
+                                    </label>
 
+                                    <input
+                                        id="shipping-address-2"
+                                        name="address2"
+                                        type="text"
+                                        value={shippingAddress.address2}
+                                        onChange={handleShippingChange}
+                                        className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
+                                    />
+                                </div>
+                            </>
+                        )}
                         <button
                             type="submit"
                             disabled={checkoutLoading}
