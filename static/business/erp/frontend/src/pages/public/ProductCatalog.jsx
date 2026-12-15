@@ -116,7 +116,7 @@ function ProductCatalog({ onNavigate }) {
     if (products.length === 0) {
         return (
             <main className="mx-auto max-w-7xl px-6 py-12">
-                <h1 className="text-3xl font-bold text-gray-900">Products</h1>
+                <h1 className="text-3xl font-bold text-whit">Products</h1>
 
                 <p className="mt-4 text-gray-600">No products available.</p>
             </main>
