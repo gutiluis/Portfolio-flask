@@ -1,17 +1,14 @@
 // file: CartPage.jsx
 // descr: Cart Page. has an api helper /api/checkout.js
 
-
-import { CountrySelect, StateSelect, CitySelect } from 'react-country-state-city'
-import { useEffect, useState } from 'react'
 import {
-    getCart,
-    updateCartItem,
-    deleteCartItem,
-} from '../../api/cart'
-import { createCheckout } from '../../api/checkout'
-
-
+    CountrySelect,
+    StateSelect,
+    CitySelect,
+} from "react-country-state-city";
+import { useEffect, useState } from "react";
+import { getCart, updateCartItem, deleteCartItem } from "../../api/cart";
+import { createCheckout } from "../../api/checkout";
 
 // SPA fallback to component
 function CartPage({ onNavigate }) {
@@ -20,66 +17,61 @@ function CartPage({ onNavigate }) {
     // cart state variable declarations
     // set initial state
     // setCart set function update state to a different value and trigger a re-render
-    const [cart, setCart] = useState(null)
-    const [loading, setLoading] = useState(true)
-    const [error, setError] = useState(null)
+    const [cart, setCart] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
     // api/checkout
     const [shippingAddress, setShippingAddress] = useState({
-        address1: '',
-        address2: '',
-        country: '',
-        city: '',
-        zipCode: '',
-        state: '',
-    })
-    const [selectedCountry, setSelectedCountry] = useState(null)
-    const [selectedState, setSelectedState] = useState(null)
-    const [checkoutLoading, setCheckoutLoading] = useState(false)
-    const [checkoutError, setCheckoutError] = useState(null)
+        address1: "",
+        address2: "",
+        country: "",
+        city: "",
+        zipCode: "",
+        state: "",
+    });
+    const [selectedCountry, setSelectedCountry] = useState(null);
+    const [selectedState, setSelectedState] = useState(null);
+    const [checkoutLoading, setCheckoutLoading] = useState(false);
+    const [checkoutError, setCheckoutError] = useState(null);
 
     useEffect(() => {
         async function loadCart() {
-            const cartToken = localStorage.getItem('cart_token')
+            const cartToken = localStorage.getItem("cart_token");
 
             if (!cartToken) {
                 setCart({
                     items: [],
-                    total_amount: '0.00',
-                })
-                setLoading(false)
-                return
+                    total_amount: "0.00",
+                });
+                setLoading(false);
+                return;
             }
 
             try {
-                const data = await getCart(cartToken)
-                setCart(data)
+                const data = await getCart(cartToken);
+                setCart(data);
             } catch {
-                setError('Unable to load cart.')
+                setError("Unable to load cart.");
             } finally {
-                setLoading(false)
+                setLoading(false);
             }
         }
 
-        loadCart()
-    }, [])
+        loadCart();
+    }, []);
 
     async function handleUpdateItem(itemId, quantity) {
-
         if (!Number.isInteger(quantity) || quantity < 1) {
-            return
+            return;
         }
-        const cartToken = localStorage.getItem('cart_token')
+        const cartToken = localStorage.getItem("cart_token");
 
         if (!cartToken) {
-            return
+            return;
         }
 
         try {
-            const data = await updateCartItem(
-                cartToken,
-                itemId,
-                quantity,
-            )
+            const data = await updateCartItem(cartToken, itemId, quantity);
 
             setCart((currentCart) => ({
                 ...currentCart,
@@ -87,31 +79,29 @@ function CartPage({ onNavigate }) {
                     item.id === itemId ? data.item : item,
                 ),
                 total_amount: data.total_amount,
-            }))
+            }));
         } catch {
-            setError('Unable to update cart item.')
+            setError("Unable to update cart item.");
         }
     }
 
     async function handleDeleteItem(itemId) {
-        const cartToken = localStorage.getItem('cart_token')
+        const cartToken = localStorage.getItem("cart_token");
 
         if (!cartToken) {
-            return
+            return;
         }
 
         try {
-            const data = await deleteCartItem(cartToken, itemId)
+            const data = await deleteCartItem(cartToken, itemId);
 
             setCart((currentCart) => ({
                 ...currentCart,
-                items: currentCart.items.filter(
-                    (item) => item.id !== itemId,
-                ),
+                items: currentCart.items.filter((item) => item.id !== itemId),
                 total_amount: data.total_amount,
-            }))
+            }));
         } catch {
-            setError('Unable to remove cart item.')
+            setError("Unable to remove cart item.");
         }
     }
 
@@ -120,7 +110,7 @@ function CartPage({ onNavigate }) {
             <main className="mx-auto max-w-7xl px-6 py-12">
                 <p className="text-gray-600">Loading cart...</p>
             </main>
-        )
+        );
     }
 
     if (error) {
@@ -133,20 +123,16 @@ function CartPage({ onNavigate }) {
                     {error}
                 </p>
             </main>
-        )
+        );
     }
 
     // empty cart section
     if (cart.items.length === 0) {
         return (
             <main className="mx-auto max-w-7xl px-6 py-12">
-                <h1 className="text-3xl font-bold text-gray-900">
-                    Your cart
-                </h1>
+                <h1 className="text-3xl font-bold text-gray-900">Your cart</h1>
 
-                <p className="mt-4 text-gray-600">
-                    Your cart is empty.
-                </p>
+                <p className="mt-4 text-gray-600">Your cart is empty.</p>
 
                 <button
                     onClick={() => onNavigate("catalog")}
@@ -155,77 +141,75 @@ function CartPage({ onNavigate }) {
                     Continue Shopping
                 </button>
             </main>
-        )
+        );
     }
     // /api/checkout
     async function handleCheckout(event) {
-        event.preventDefault()
+        event.preventDefault();
 
-        const cartToken = localStorage.getItem('cart_token')
+        const cartToken = localStorage.getItem("cart_token");
 
         if (!cartToken) {
-            setCheckoutError('Unable to identify your cart.')
-            return
+            setCheckoutError("Unable to identify your cart.");
+            return;
         }
 
-        setCheckoutLoading(true)
-        setCheckoutError(null)
+        setCheckoutLoading(true);
+        setCheckoutError(null);
 
         try {
-            const data = await createCheckout(cartToken, shippingAddress)
+            const data = await createCheckout(cartToken, shippingAddress);
 
-            console.log('Checkout response:', data)
-            console.log('Checkout URL:', data?.checkout_url)
-            window.location.assign(data.checkout_url)
+            console.log("Checkout response:", data);
+            console.log("Checkout URL:", data?.checkout_url);
+            window.location.assign(data.checkout_url);
         } catch (error) {
-            console.error('Checkout failed:', error)
-            setCheckoutError(error.message)
+            console.error("Checkout failed:", error);
+            setCheckoutError(error.message);
         } finally {
-            setCheckoutLoading(false)
+            setCheckoutLoading(false);
         }
     }
     // controlled input helper
     function handleShippingChange(event) {
-        const { name, value } = event.target
+        const { name, value } = event.target;
 
         setShippingAddress((currentAddress) => ({
             ...currentAddress,
             [name]: value,
-        }))
+        }));
     }
 
     function handleCountryChange(country) {
-        setSelectedCountry(country)
-        setSelectedState(null)
+        setSelectedCountry(country);
+        setSelectedState(null);
         setShippingAddress((currentAddress) => ({
             ...currentAddress,
             country: country.iso2,
-            state: '',
-            city: '',
-        }))
+            state: "",
+            city: "",
+        }));
     }
 
     function handleStateChange(state) {
-        setSelectedState(state)
+        setSelectedState(state);
         setShippingAddress((currentAddress) => ({
             ...currentAddress,
             state: state.iso2,
-            city: '',
-        }))
+            city: "",
+        }));
     }
 
     function handleCityChange(city) {
         setShippingAddress((currentAddress) => ({
             ...currentAddress,
             city: city.name,
-        }))
+        }));
     }
 
     return (
         <main className="mx-auto max-w-7xl px-6 py-12">
-            <h1 className="text-3xl font-bold text-gray-900">
-                Your cart
-            </h1>
+            <h1 className="text-3xl font-bold text-gray-900">Your cart</h1>
 
             <section className="mt-8 space-y-4">
                 {cart.items.map((item) => (
@@ -246,9 +230,7 @@ function CartPage({ onNavigate }) {
 
                             <button
                                 type="button"
-                                onClick={() =>
-                                    handleDeleteItem(item.id)
-                                }
+                                onClick={() => handleDeleteItem(item.id)}
                                 className="text-sm font-medium text-red-700 hover:text-red-900"
                             >
                                 Remove
@@ -271,32 +253,34 @@ function CartPage({ onNavigate }) {
                                 // on a cart UI there is no need for a patch event trigger for each update
                                 // onChange controls the spinner arrows
                                 onChange={(event) => {
-
-                                    const quantity = Number(event.target.value)
+                                    const quantity = Number(event.target.value);
                                     setCart((currentCart) => ({
                                         ...currentCart,
-                                        items: currentCart.items.map((currentItem) =>
-                                            currentItem.id === item.id
-                                                ? { ...currentItem, quantity }
-                                                : currentItem,
+                                        items: currentCart.items.map(
+                                            (currentItem) =>
+                                                currentItem.id === item.id
+                                                    ? {
+                                                          ...currentItem,
+                                                          quantity,
+                                                      }
+                                                    : currentItem,
                                         ),
-                                    }))
+                                    }));
                                 }}
                                 // onBlur occurs when an html element loses focus
                                 // clicking the number spinner changes the value but does not blur the input. no patch is sent
                                 // send a patch every focus of cursor click outside
                                 onBlur={(event) => {
-
                                     handleUpdateItem(
                                         item.id,
                                         Number(event.target.value),
-                                    )
+                                    );
                                 }}
                                 // send a patch with enter after updating quantity
                                 // without sending a patch for every focus to update quantity
                                 onKeyDown={(event) => {
-                                    if (event.key === 'Enter') {
-                                        event.currentTarget.blur()
+                                    if (event.key === "Enter") {
+                                        event.currentTarget.blur();
                                     }
                                 }}
                                 className="w-20 rounded-md border border-gray-300 px-3 py-2"
@@ -304,7 +288,10 @@ function CartPage({ onNavigate }) {
                         </div>
 
                         <p className="mt-4 font-semibold text-gray-900">
-                            ${(Number(item.unit_price) * item.quantity).toFixed(2)}
+                            $
+                            {(Number(item.unit_price) * item.quantity).toFixed(
+                                2,
+                            )}
                         </p>
                     </article>
                 ))}
@@ -377,77 +364,77 @@ function CartPage({ onNavigate }) {
                         />
                     </div>
 
-
                     <div className="grid gap-6 sm:grid-cols-2">
-			<div>
-				<label
-					htmlFor="shipping-country"
-					className="block text-sm font-medium text-gray-700"
-				>
-					Country
-				</label>
-				<CountrySelect
-					onChange={handleCountryChange}
-					placeHolder="Select a country"
-					showFlag
-					containerClassName="mt-1 w-full"
-					inputClassName="w-full rounded-md border border-gray-300 px-3 py-2"
-					required
-				/>
-			</div>
-
-			<div>
-			    <label
-				htmlFor="shipping-state"
-				className="block text-sm font-medium text-gray-700"
+                        <div>
+                            <label
+                                htmlFor="shipping-country"
+                                className="block text-sm font-medium text-gray-700"
                             >
-				State / Province
-			    </label>
-			    {selectedCountry?.hasStates ? (
-			        <StateSelect
-			            countryid={selectedCountry.id}
-			            onChange={handleStateChange}
-			            placeHolder="Select a state"
-			            containerClassName="mt-1 w-full"
-			            inputClassName="w-full rounded-md border border-gray-300 px-3 py-2"
-		                required
-		            />
-                )}
-            </div>
-            <div>
-                <label
-                    htmlFor="shipping-city"
-                    className="block text-sm font-medium text-gray-700"
-                >
-                    City
-                </label>
-                {selectedCountry?.hasStates && selectedState?.hasCities ? (
-                    <CitySelect
-                        countryid={selectedCountry.id}
-                        statedid={selectedState.id}
-                        onChange={handleCityChange}
-                        placeHolder="Select a city"
-                        containerClassName="mt-1 w-full"
-                        inputClassName="w-full rounded-md border border-gray-300 px-3 py-3"
-                        required
-                    />
-                ) : (
-                    <input
-                        id="shippint-city"
-                        name="city"
-                        type="text"
-                        value={shippingAddress.city}
-                        onChange={handleShippingChange}
-                        placeholder="City"
-                        required
-                        disabled={
-                            !selectedCountry ||
-                            (selectedCountry.hasStates && !selectedState)
-                        }
-                        className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
-                    />
-		        )}
-            </div>
+                                Country
+                            </label>
+                            <CountrySelect
+                                onChange={handleCountryChange}
+                                placeHolder="Select a country"
+                                showFlag
+                                containerClassName="mt-1 w-full"
+                                inputClassName="w-full rounded-md border border-gray-300 px-3 py-2"
+                                required
+                            />
+                        </div>
+                        {selectedCountry?.hasStates && (
+                            <div>
+                                <label
+                                    htmlFor="shipping-state"
+                                    className="block text-sm font-medium text-gray-700"
+                                >
+                                    State / Province
+                                </label>
+                                <StateSelect
+                                    countryid={selectedCountry.id}
+                                    onChange={handleStateChange}
+                                    placeHolder="Select a state"
+                                    containerClassName="mt-1 w-full"
+                                    inputClassName="w-full rounded-md border border-gray-300 px-3 py-2"
+                                    required
+                                />
+                            </div>
+                        )}
+                        <div>
+                            <label
+                                htmlFor="shipping-city"
+                                className="block text-sm font-medium text-gray-700"
+                            >
+                                City
+                            </label>
+                            {selectedCountry?.hasStates &&
+                            selectedState?.hasCities ? (
+                                <CitySelect
+                                    countryid={selectedCountry.id}
+                                    stateid={selectedState.id}
+                                    onChange={handleCityChange}
+                                    placeHolder="Select a city"
+                                    containerClassName="mt-1 w-full"
+                                    inputClassName="w-full rounded-md border border-gray-300 px-3 py-3"
+                                    required
+                                />
+                            ) : (
+                                <input
+                                    id="shipping-city"
+                                    name="city"
+                                    type="text"
+                                    value={shippingAddress.city}
+                                    onChange={handleShippingChange}
+                                    placeholder="City"
+                                    required
+                                    disabled={
+                                        !selectedCountry ||
+                                        (selectedCountry.hasStates &&
+                                            !selectedState)
+                                    }
+                                    className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
+                                />
+                            )}
+                        </div>
 
                         <div>
                             <label
@@ -467,20 +454,21 @@ function CartPage({ onNavigate }) {
                                 className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
                             />
                         </div>
-                    </div>
 
-                    <button
-                        type="submit"
-                        disabled={checkoutLoading}
-                        className="rounded-md bg-blue-700 px-6 py-3 font-medium text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                        {checkoutLoading ? 'Starting checkout...' : 'Checkout'}
-                    </button>
+                        <button
+                            type="submit"
+                            disabled={checkoutLoading}
+                            className="rounded-md bg-blue-700 px-6 py-3 font-medium text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            {checkoutLoading
+                                ? "Starting checkout..."
+                                : "Checkout"}
+                        </button>
+                    </div>
                 </form>
             </div>
-
         </main>
-    )
+    );
 }
 
-export default CartPage
+export default CartPage;
