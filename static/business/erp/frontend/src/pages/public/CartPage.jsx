@@ -130,9 +130,9 @@ function CartPage({ onNavigate }) {
     if (cart.items.length === 0) {
         return (
             <main className="mx-auto max-w-7xl px-6 py-12">
-                <h1 className="text-3xl font-bold text-gray-900">Your cart</h1>
+                <h1 className="text-3xl font-bold text-white">Your cart</h1>
 
-                <p className="mt-4 text-gray-600">Your cart is empty.</p>
+                <p className="mt-4 text-white">Your cart is empty.</p>
 
                 <button
                     onClick={() => onNavigate("catalog")}
