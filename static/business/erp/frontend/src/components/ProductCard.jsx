@@ -13,7 +13,7 @@ function ProductCard({ product, onAddToCart }) {
                         src={product.image_url}
                         alt={product.name}
                         loading="lazy"
-                        className="max-h-full max-w-full object-cotain"
+                        className="max-h-full max-w-full object-contain"
                     />
                 </div>
             )}

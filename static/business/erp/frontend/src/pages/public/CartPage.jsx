@@ -217,8 +217,16 @@ function CartPage({ onNavigate }) {
                         key={item.id}
                         className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm"
                     >
-                        <div className="flex items-center justify-between">
-                            <div>
+                        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                            <div className="flex items-center gap-4">
+                                {item.image_url && (
+                                    <img
+                                        src={item.image_url}
+                                        alt={item.product_name}
+                                        loading="lazy"
+                                        className="h-20 w-20 rounded-md object-contain bg-white"
+                                    />
+                                )}
                                 <h2 className="font-semibold text-gray-900">
                                     {item.product_name}
                                 </h2>
