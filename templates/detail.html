@@ -69,7 +69,7 @@
     <section class="mb-12">
         <h2 class="mb-5 text-2xl font-bold">SaaS ERP</h2>
         <!-- change src to production -->
-        <iframe id="erp-frame" src="http://127.0.0.1:5173/" title="SaaS ERP Demo"
+        <iframe id="erp-frame" src="{{ url_for('static', filename='business/erp/frontend/dist/index.html') }}" title="SaaS ERP Demo"
             class="w-full min-h-[600px] border border-green-400" loading="lazy">
         </iframe>
     </section>
@@ -78,7 +78,7 @@
             const frame = document.getElementById("erp-frame");
             if (!frame) return;
             window.addEventListener("message", (event) => {
-                if (event.origin !== "http://127.0.0.1:5173") return;
+                if (event.origin !== window.location.origin) return;
                 if (event.source !== frame.contentWindow) return;
                 if (event.data.type !== "erp-frame-height") return;
                 frame.style.height = `${Math.max(event.data.height, 600)}px`;
