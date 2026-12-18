@@ -322,7 +322,7 @@ function CartPage({ onNavigate }) {
 
                 <form
                     onSubmit={handleCheckout}
-                    className="mt-8 max-w-2xl space-y-6"
+                    className="mt-8 min-w-0 max-w-2xl space-y-6"
                 >
                     <div>
                         <h2 className="text-2xl font-bold text-gray-900">
@@ -343,8 +343,8 @@ function CartPage({ onNavigate }) {
                         </p>
                     )}
 
-                    <div className="grid gap-6 sm:grid-cols-2">
-                        <div>
+                    <div className="grid min-w-0 gap-6 sm:grid-cols-2">
+                        <div className="min-w-0">
                             <label
                                 htmlFor="shipping-country"
                                 className="block text-sm font-medium text-gray-700"
@@ -477,7 +477,7 @@ function CartPage({ onNavigate }) {
                         <button
                             type="submit"
                             disabled={checkoutLoading}
-                            className="rounded-md bg-blue-700 px-6 py-3 font-medium text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="w-36 rounded-md bg-blue-700 px-6 py-3 font-medium text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {checkoutLoading
                                 ? "Starting checkout..."
