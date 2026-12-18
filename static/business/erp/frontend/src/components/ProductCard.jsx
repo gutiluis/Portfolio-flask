@@ -8,12 +8,12 @@ function ProductCard({ product, onAddToCart }) {
         // tailwind CSS classes
         <article className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             {product.image_url && (
-                <div className="mb-4 flex h-48 w-full items-center justify-center rounded-md bg-white p-3">
+                <div className="mb-4 flex h-72 w-full items-center justify-center rounded-md bg-white p-2">
                     <img
                         src={product.image_url}
                         alt={product.name}
                         loading="lazy"
-                        className="max-h-full max-w-full object-contain"
+                        className="h-full w-full object-contain"
                     />
                 </div>
             )}
