@@ -41,10 +41,6 @@ function ProductCard({ product, onAddToCart }) {
                                     <span>Color: {variant.color}</span>
                                 )}
 
-                                {variant.color && variant.size && (
-                                    <span className="mx-2">.</span>
-                                )}
-
                                 {variant.size && (
                                     <span>Size: {variant.size}</span>
                                 )}
