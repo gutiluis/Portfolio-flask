@@ -329,9 +329,6 @@
   .m-0 {
     margin: 0px;
   }
-  .mx-1 {
-    margin-inline: var(--spacing);
-  }
   .mx-2 {
     margin-inline: calc(var(--spacing) * 2);
   }

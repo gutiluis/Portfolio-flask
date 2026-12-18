@@ -36,7 +36,7 @@ function ProductCard({ product, onAddToCart }) {
                         </span>
 
                         {(variant.color || variant.size) && (
-                            <div className="mt-2 text-sm text-gray-600">
+                            <div className="mt-2 flex justify-between text-sm text-gray-600">
                                 {variant.color && (
                                     <span>Color: {variant.color}</span>
                                 )}
@@ -52,7 +52,7 @@ function ProductCard({ product, onAddToCart }) {
                         )}
 
                         <p
-                            className={`mt-2 text-sm font-medium ${
+                            className={`mt-2 text-center text-sm font-medium ${
                                 variant.is_in_stock
                                     ? "text-green-700"
                                     : "text-red-700"
