@@ -31,11 +31,9 @@ function ProductCard({ product, onAddToCart }) {
             <div className="space-y-3">
                 {product.variants.map((variant) => (
                     <div key={variant.id} className="rounded-md bg-gray-50 p-4">
-                        <div className="flex items-center justify-between">
-                            <span className="font-semibold text-gray-900">
-                                Price: ${variant.price}
-                            </span>
-                        </div>
+                        <span className="text-lg font-bold text-gray-900">
+                            Price: ${variant.price}
+                        </span>
 
                         {(variant.color || variant.size) && (
                             <div className="mt-2 text-sm text-gray-600">
@@ -44,7 +42,7 @@ function ProductCard({ product, onAddToCart }) {
                                 )}
 
                                 {variant.color && variant.size && (
-                                    <span className="mx-1">.</span>
+                                    <span className="mx-2">.</span>
                                 )}
 
                                 {variant.size && (
