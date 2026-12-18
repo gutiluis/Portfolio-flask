@@ -4,16 +4,17 @@ import { reportFrameHeight } from "./utils/iframeResize";
 import "./index.css";
 import App from "./App.jsx";
 
-const observer = new ResizeObserver(reportFrameHeight);
+createRoot(document.getElementById("root")).render(
+    <StrictMode>
+        <App />
+    </StrictMode>,
+);
 
+const observer = new ResizeObserver(reportFrameHeight);
 observer.observe(document.body);
 observer.observe(document.documentElement);
 
 window.addEventListener("load", reportFrameHeight);
 window.addEventListener("resize", reportFrameHeight);
 
-createRoot(document.getElementById("root")).render(
-    <StrictMode>
-        <App />
-    </StrictMode>,
-);
+requestAnimationFrame(reportFrameHeight);
