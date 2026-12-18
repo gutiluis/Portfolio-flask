@@ -477,7 +477,7 @@ function CartPage({ onNavigate }) {
                         <button
                             type="submit"
                             disabled={checkoutLoading}
-                            className="w-36 rounded-md bg-blue-700 px-6 py-3 font-medium text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="w-36 h-12 self-start shrink-0 rounded-md bg-blue-700 px-6 py-3 font-medium text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {checkoutLoading
                                 ? "Starting checkout..."
