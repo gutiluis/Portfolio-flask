@@ -56,8 +56,7 @@ function ProductCard({ product, onAddToCart }) {
                         >
                             {variant.is_in_stock ? "In stock" : "Out of stock"}
                         </p>
-
-                        {variant.is_in_stock && product.url && (
+                        {product.url && (
                             <a
                                 href={product.url}
                                 target="_blank"
