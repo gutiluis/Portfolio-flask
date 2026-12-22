@@ -57,14 +57,15 @@ function ProductCard({ product, onAddToCart }) {
                             {variant.is_in_stock ? "In stock" : "Out of stock"}
                         </p>
 
-                        {variant.is_in_stock && (
-                            <button
-                                type="button"
-                                onClick={() => onAddToCart(variant.id)}
-                                className="mt-3 rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800"
+                        {variant.is_in_stock && product.url && (
+                            <a
+                                hreff={product.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-3 inline-block rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800"
                             >
-                                Add to cart
-                            </button>
+                                Buy on Brikl
+                            </a>
                         )}
                     </div>
                 ))}
