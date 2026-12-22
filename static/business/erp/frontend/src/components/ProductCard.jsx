@@ -34,6 +34,9 @@ function ProductCard({ product, onAddToCart }) {
                         <span className="text-lg font-bold text-gray-900">
                             Price: ${variant.price}
                         </span>
+                        <p className="m1-1 text-xs text-gray-500">
+                            Shipping and taxes calculated at Brikl checkout.
+                        </p>
 
                         {(variant.color || variant.size) && (
                             <div className="mt-2 flex justify-between text-sm text-gray-600">
