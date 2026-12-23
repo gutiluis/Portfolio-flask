@@ -13,12 +13,27 @@
             <i class="fab fa-github" aria-hidden="true"></i>
             View on GitHub
         </a>
+        <!-- mobile 1 column, tablet 2 columns, desktop 3 cols -->
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {% for category, technologies in project.technology_items
+            |sort(attribute='category.name')
+            |groupby('category.name') %}
+            <div>
+                <h3 class="mb-2 text-sm font-semibold text-gray-300">
+                    {{ category }}
+                </h3>
 
-        <ul class="mt-6 flex flex-wrap justify-center gap-2">
-            <li class="rounded-md bg-gray-800 px-3 py-1.5 text-sm text-green-400">
-                {{ project.technologies }}
-            </li>
-        </ul>
+                <div class="flex flex-wrap justify-center gap-2">
+                    {% for technology in technologies %}
+                    <span class="rounded-md bg-gray-800 px-3 py-1.5 text-sm text-green-400">
+                        {{ technology.name }}
+                    </span>
+                    {% endfor %}
+
+                </div>
+            </div>
+            {% endfor %}
+        </div>
     </header>
 
     <section id="project-desc" class="mb-12">
@@ -39,7 +54,7 @@
     </section>
     {% endif %}
 
-    {% if project.title == "Store Inventory" %}
+    {% if project.title == "Inventory Resource Planner" %}
     <section class="mb-12">
         <h2 class="mb-5 text-2xl font-bold">Supply Chain</h2>
 
@@ -69,8 +84,8 @@
     <section class="mb-12">
         <h2 class="mb-5 text-2xl font-bold">SaaS ERP</h2>
         <!-- change src to production -->
-        <iframe id="erp-frame" src="{{ url_for('static', filename='business/erp/frontend/dist/index.html') }}" title="SaaS ERP Demo"
-            class="w-full min-h-[600px] border border-green-400" loading="lazy">
+        <iframe id="erp-frame" src="{{ url_for('static', filename='business/erp/frontend/dist/index.html') }}"
+            title="SaaS ERP Demo" class="w-full min-h-[600px] border border-green-400" loading="lazy">
         </iframe>
     </section>
     <script>

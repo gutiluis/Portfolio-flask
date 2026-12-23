@@ -8,7 +8,7 @@ from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_mail import Mail
 from sqlalchemy.orm import Mapped, mapped_column
-from sqlalchemy import Text, String, Date, Integer
+from sqlalchemy import Text, String, Date, Integer, ForeignKey, UniqueConstraint
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -44,6 +44,24 @@ class User(UserMixin, db.Model):
         return check_password_hash(self.password_hash, password)
 
 
+# association table. junction table or bridge table. many-to-many relationship between 2 tables
+project_technology = db.Table(
+    "project_technology",
+    db.Column(
+        "project_id",
+        db.Integer,
+        db.ForeignKey("projects.id"),
+        primary_key=True,
+    ),
+    db.Column(
+        "technology_id",
+        db.Integer,
+        db.ForeignKey("technologies.id"),
+        primary_key=True,
+    ),
+)
+
+
 class Project(db.Model):
     """Project base model"""
 
@@ -53,14 +71,69 @@ class Project(db.Model):
     title: Mapped[str] = mapped_column(String, unique=True, nullable=False)
     created: Mapped[datetime.date] = mapped_column(Date, nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False)
-    technologies: Mapped[str] = mapped_column(Text, nullable=False)
     category: Mapped[str] = mapped_column(String, nullable=True)
     summary: Mapped[str] = mapped_column(String, nullable=True)
+    # association table relationship
+    technology_items = db.relationship(
+        "Technology",
+        secondary=project_technology,
+        back_populates="projects",
+    )
     github_repo: Mapped[str] = mapped_column(Text, unique=True, nullable=False)
 
     def __repr__(self):
         # uses !r to display the string representation of each value
         return f"<Project(title={self.title!r}, category={self.category!r})>"
+
+
+class TechnologyCategory(db.Model):
+    __tablename__ = "technology_categories"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String, unique=True, nullable=False)
+
+    technologies = db.relationship(
+        "Technology",
+        back_populates="category",
+        cascade="all, delete-orphan",
+    )
+
+    def __repr__(self):
+        return f"<TechnologyCategory(name={self.name!r})>"
+
+
+# association table model
+class Technology(db.Model):
+    __tablename__ = "technologies"
+
+    __table_args__ = (
+        UniqueConstraint(
+            "category_id",
+            "name",
+            name="uq_technology_category_name",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String, nullable=False)
+    category_id: Mapped[int] = mapped_column(
+        ForeignKey("technology_categories.id"),
+        nullable=False,
+    )
+
+    category = db.relationship(
+        "TechnologyCategory",
+        back_populates="technologies",
+    )
+
+    projects = db.relationship(
+        "Project",
+        secondary=project_technology,
+        back_populates="technology_items",
+    )
+
+    def __repr__(self):
+        return f"<Technology(name={self.name!r})>"
 
 
 class Score(db.Model):

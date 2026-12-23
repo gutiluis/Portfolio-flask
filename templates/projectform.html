@@ -2,50 +2,72 @@
 
 {% block content %}
 <section class="header">
-    <h1>New Project</h1>
+    <h1>{% block form_heading %}New Project{% endblock %}</h1>
 </section>
 
 <section id="form">
-    <form action="{{ url_for('add_project') }}" method="POST">
+    <form action="{% block form_action %}{{ url_for('add_project') }}{% endblock %}" method="POST">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
         <label for="title">Project Title</label>
+        <!-- there is no existing project object, so the field should be empty or there is a project object so the field should display saved values -->
         <input type="text" name="title" id="title"
             class="block w-full border border-green-400 bg-black p-3 text-green-400" placeholder="Project Name"
-            required>
+            value="{{ project.title or '' }}" required>
 
         <label for="category">Category</label>
         <input type="text" name="category" id="category"
             class="block w-full border border-green-400 bg-black p-3 text-green-400"
-            placeholder="e.g. Gaming, Sports, Business" required>
+            placeholder="e.g. Gaming, Sports, Business" value="{{ project.category or '' }}" required>
 
         <label for="summary">Summary</label>
+        <!-- textarea does not use value attribute -->
         <textarea name="summary" id="summary" rows="3"
             class="block w-full border border-green-400 bg-black p-3 text-green-400"
-            placeholder="Brief description of the project" required></textarea>
+            placeholder="Brief description of the project" required>{{ project.summary or '' }}</textarea>
 
         <label for="date">Completion Date</label>
         <input type="month" name="date" id="date"
-            class="block w-full border border-green-400 bg-black p-3 text-green-400" placeholder="YYYY-MM" required>
+            class="block w-full border border-green-400 bg-black p-3 text-green-400" placeholder="YYYY-MM"
+            value="{{ project.created.strftime('%Y-%m') if project else '' }}" required>
 
         <label for="description">Description</label>
         <textarea name="desc" id="description" rows="20"
             class="block w-full border border-green-400 bg-black p-3 text-green-400" placeholder="Description"
-            required></textarea>
+            required>{{ project.description or '' }}</textarea>
 
-        <label for="technologies-list" id="technologies-label">Technologies</label>
-        <p>Separate each technology by a comma</p>
-        <textarea name="technologies" id="technologies-list" rows="10"
-            class="block w-full border border-green-400 bg-black p-3 text-green-400"
-            placeholder="Technology, Technology" required></textarea>
+        {% set selected_ids = project.technology_items | map(attribute='id') | list if project else [] %}
+
+        <label for="technology_ids" class="block mb-2">Technologies</label>
+
+        <select id="technology_ids" name="technology_ids" multiple required size="12"
+            class="block w-full border border-green-400 bg-black p-3 text-green-400">
+            {% for category in technology_categories %}
+
+            <optgroup label="{{ category.name }}">
+                {% for technology in category.technologies | sort(attribute='name') %}
+                <option value="{{ technology.id }}" {% if technology.id in selected_ids %}selected{% endif %}>
+                    {{ technology.name }}
+                </option>
+                {% endfor %}
+            </optgroup>
+            {% endfor %}
+
+        </select>
+
+        <p class="mt-2 text-xs text-gray-400">
+            Hold Command (⌘) to select multiple technologies on macOS.
+        </p>
+
 
         <label for="github">GitHub Link</label>
         <input type="url" name="github" id="github"
-            class="block w-full border border-green-400 bg-black p-3 text-green-400" placeholder="Link to the repo">
+            class="block w-full border border-green-400 bg-black p-3 text-green-400" placeholder="Link to the repo"
+            value="{{ project.github_repo or '' }}">
 
         <div>
             <button type="reset">Cancel</button>
-            <button type="submit">Submit</button>
+            <button type="submit">{% block submit_label %}Submit{% endblock %}</button>
         </div>
     </form>
 </section>

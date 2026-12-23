@@ -1,10 +1,21 @@
 #!/usr/bin/env python3
 # file: app.py
 """Flask with relational db creation for the portfolio site."""
+
 import secrets
 from dotenv import load_dotenv
 from datetime import datetime, timezone
-from flask import render_template, url_for, request, redirect, abort, flash, jsonify, make_response, render_template_string
+from flask import (
+    render_template,
+    url_for,
+    request,
+    redirect,
+    abort,
+    flash,
+    jsonify,
+    make_response,
+    render_template_string,
+)
 from flask_login import (
     login_required,
     current_user,
@@ -19,7 +30,9 @@ from flask_limiter.util import get_remote_address
 from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadSignature
 from functools import wraps
 from flask_migrate import Migrate
-from models import db, Project, app, User, mail, Score
+from models import db, Project, app, User, mail, Score, TechnologyCategory, Technology
+
+# or logical operator built-in sql
 from sqlalchemy import or_
 import os
 import re
@@ -109,6 +122,8 @@ def login():
         ), 401
 
     return render_template("login.html")
+
+
 @app.route("/erp-launch", methods=["GET"])
 @login_required
 def erp_sso():
@@ -171,6 +186,7 @@ def erp_sso():
     response.headers["Referrer-Policy"] = "no-referrer"
 
     return response
+
 
 @app.route("/logout", methods=["POST"])
 @login_required
@@ -257,33 +273,53 @@ def index():
 @owner_required
 @backup_function
 def add_project():
-    """create a new project in the sqlite3 db"""
-    if request.method == "POST":
-        year_and_month = request.form.get("date")
-        # model takes datetimeobject in column
-        convert_string = datetime.strptime(year_and_month, "%Y-%m").date()
+    year_and_month = request.form.get("date")
+    convert_string = datetime.strptime(year_and_month, "%Y-%m").date()
 
-        new_project = Project(
-            # get is a method needs parentheses
-            title=request.form.get("title"),
-            created=convert_string,
-            description=request.form.get("desc"),
-            technologies=request.form.get("technologies"),
-            category=request.form.get("category"),
-            summary=request.form.get("summary"),
-            github_repo=request.form.get("github"),
+    technology_ids = request.form.getlist("technology_ids")
+
+    selected_technologies = (
+        db.session.execute(
+            db.select(Technology).where(Technology.id.in_(technology_ids))
         )
+        .scalars()
+        .all()
+    )
 
-        db.session.add(new_project)
-        db.session.commit()
-        return redirect(url_for("index"))
+    new_project = Project(
+        title=request.form.get("title"),
+        created=convert_string,
+        description=request.form.get("desc"),
+        category=request.form.get("category"),
+        summary=request.form.get("summary"),
+        github_repo=request.form.get("github"),
+    )
+
+    new_project.technology_items = selected_technologies
+
+    db.session.add(new_project)
+    db.session.commit()
+
+    return redirect(url_for("index"))
 
 
 @app.route("/projects/new", methods=["GET"])
 @login_required
 @owner_required
 def new_project():
-    return render_template("projectform.html")
+    technology_categories = (
+        db.session.execute(
+            db.select(TechnologyCategory).order_by(TechnologyCategory.name)
+        )
+        .scalars()
+        .all()
+    )
+
+    return render_template(
+        "projectform.html",
+        project=None,
+        technology_categories=technology_categories,
+    )
 
 
 @app.route("/projects/<int:project_id>", methods=["GET"])
@@ -299,18 +335,30 @@ def project_detail(project_id):
 @owner_required
 @backup_function
 def project_edit(project_id):
-    """Render edition page with same conventions from add project."""
     project = Project.query.get_or_404(project_id)
+
     year_and_month = request.form.get("date")
     convert_string = datetime.strptime(year_and_month, "%Y-%m").date()
+
+    technology_ids = request.form.getlist("technology_ids")
+
+    selected_technologies = (
+        db.session.execute(
+            db.select(Technology).where(Technology.id.in_(technology_ids))
+        )
+        .scalars()
+        .all()
+    )
 
     project.title = request.form.get("title")
     project.created = convert_string
     project.description = request.form.get("desc")
-    project.technologies = request.form.get("technologies")
+    # relationship
+    project.technology_items = selected_technologies
     project.category = request.form.get("category")
     project.summary = request.form.get("summary")
     project.github_repo = request.form.get("github")
+
     db.session.commit()
     return redirect(url_for("index"))
 
@@ -320,8 +368,20 @@ def project_edit(project_id):
 @owner_required
 def get_project(project_id):
     project = Project.query.get_or_404(project_id)
-    projects = Project.query.all()
-    return render_template("editform.html", project=project, projects=projects)
+
+    technology_categories = (
+        db.session.execute(
+            db.select(TechnologyCategory).order_by(TechnologyCategory.name)
+        )
+        .scalars()
+        .all()
+    )
+
+    return render_template(
+        "editform.html",
+        project=project,
+        technology_categories=technology_categories,
+    )
 
 
 @app.route("/projects/<int:project_id>/delete", methods=["POST"])
