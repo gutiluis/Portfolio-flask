@@ -13,26 +13,32 @@
             <i class="fab fa-github" aria-hidden="true"></i>
             View on GitHub
         </a>
-        <!-- mobile 1 column, tablet 2 columns, desktop 3 cols -->
-        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {% for category, technologies in project.technology_items
-            |sort(attribute='category.name')
-            |groupby('category.name') %}
-            <div>
-                <h3 class="mb-2 text-sm font-semibold text-gray-300">
-                    {{ category }}
-                </h3>
+        <div class="mt-8">
+            <h2 class="mb-6 text-xl font-bold text-green-400">
+                Technologies & Infrastructure
+            </h2>
+            <!-- mobile 1 column, tablet 2 columns, desktop 3 cols -->
+            <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {% for category, technologies in project.technology_items
+                |sort(attribute='category.name')
+                |groupby('category.name') %}
+                <div class="rounded-lg border border-green-500/30 bg-gray-900 p-5 shadow-md">
+                    <h3 class="mb-4 border-b border-green-500/30 pb-2 text-left text-sm font-semibold text-green-400">
+                        {{ category }}
+                    </h3>
 
-                <div class="flex flex-wrap justify-center gap-2">
-                    {% for technology in technologies %}
-                    <span class="rounded-md bg-gray-800 px-3 py-1.5 text-sm text-green-400">
-                        {{ technology.name }}
-                    </span>
-                    {% endfor %}
+                    <div class="flex flex-wrap gap-2">
+                        {% for technology in technologies | sort(attribute="name")%}
+                        <span
+                            class="inline-flex items-center rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-xs font-medium text-green-300">
+                            {{ technology.name }}
+                        </span>
+                        {% endfor %}
 
+                    </div>
                 </div>
+                {% endfor %}
             </div>
-            {% endfor %}
         </div>
     </header>
 
